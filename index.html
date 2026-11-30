@@ -3,73 +3,184 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1f2ee">
-  <meta name="description" content="Antiphōnon — artist duo formed by Ailin Dong and Kathy H. Zhou.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Antiphōnon">
-  <meta property="og:description" content="Ailin Dong and Kathy H. Zhou.">
-  <meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/b6a53976-4f46-4e83-8cd2-024effaab383/NKJ_3178.jpg">
+  <meta name="theme-color" content="#f2f1ec">
+  <meta name="description" content="Antiphōnon">
   <link rel="canonical" href="https://antiphonon.com/">
   <title>Antiphōnon</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f2f1ec;
+      --ink: #171816;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    body {
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+    .stage {
+      width: 100vw;
+      width: 100dvw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    .word {
+      appearance: none;
+      -webkit-appearance: none;
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0 .25vw;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .letter-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .glyph {
+      display: block;
+      color: var(--ink);
+      white-space: nowrap;
+      line-height: .78;
+      transform-origin: center;
+      will-change: transform, opacity;
+      transition:
+        transform 650ms cubic-bezier(.2,.7,.2,1),
+        opacity 180ms ease,
+        font-size 650ms cubic-bezier(.2,.7,.2,1);
+      user-select: none;
+    }
+    .glyph.is-changing { opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .glyph { transition: none; }
+    }
+  </style>
 </head>
-<body class="home-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="index.html">Antiphōnon</a>
-    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      <a href="works.html">Works</a>
-      <a href="info.html">Info</a>
-    </nav>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
-      <span></span><span></span>
-    </button>
-  </header>
-
-  <main id="main" class="home-main">
-    <section class="patch-canvas" aria-label="Interactive patch. Drag objects to rearrange them, or select an object to open its page.">
-      <svg class="patch-wires" aria-hidden="true">
-        <path class="patch-wire wire-green" data-wire="ailin-duo" data-nodes="ailin,duo"></path>
-        <path class="patch-wire wire-coral" data-wire="kathy-duo" data-nodes="kathy,duo"></path>
-        <path class="patch-wire wire-blue" data-wire="duo-works" data-nodes="duo,works"></path>
-        <path class="patch-wire wire-grey" data-wire="duo-info" data-nodes="duo,info"></path>
-      </svg>
-
-      <a class="patch-object artist-object" data-object="ailin" href="https://ailindong.com/" target="_blank" rel="noreferrer" aria-label="Ailin Dong — personal website">
-        <span class="port port-out" data-port="ailin-out"></span>
-        <span class="object-label">Ailin Dong</span>
-      </a>
-
-      <a class="patch-object artist-object" data-object="kathy" href="https://www.kathyhzhou.com/" target="_blank" rel="noreferrer" aria-label="Kathy H. Zhou — personal website">
-        <span class="port port-out" data-port="kathy-out"></span>
-        <span class="object-label">Kathy H. Zhou</span>
-      </a>
-
-      <a class="patch-object duo-object" data-object="duo" href="info.html" aria-label="Antiphōnon — information">
-        <span class="port port-in port-in-a" data-port="duo-in-a"></span>
-        <span class="port port-in port-in-b" data-port="duo-in-b"></span>
-        <span class="port port-out port-out-a" data-port="duo-out-works"></span>
-        <span class="port port-out port-out-b" data-port="duo-out-info"></span>
-        <span class="object-label">Antiphōnon</span>
-      </a>
-
-      <a class="patch-object link-object" data-object="works" href="works.html">
-        <span class="port port-in" data-port="works-in"></span>
-        <span class="object-label">Works</span>
-      </a>
-
-      <a class="patch-object link-object" data-object="info" href="info.html">
-        <span class="port port-in" data-port="info-in"></span>
-        <span class="object-label">Info</span>
-      </a>
-    </section>
+<body>
+  <main class="stage">
+    <button class="word" id="word" type="button" aria-label="Antiphōnon. Click or tap to change the lettering."></button>
   </main>
 
-  <footer class="site-footer">
-    <span>Toronto</span>
-    <span>© <span id="year">2026</span> Antiphōnon</span>
-  </footer>
-  <script src="assets/site.js"></script>
+  <script>
+    (() => {
+      const word = document.getElementById("word");
+
+      const forms = [
+        ["A", "A", "Λ", "∆", "Ⱥ"],
+        ["n", "n", "N", "η", "ɴ"],
+        ["t", "t", "T", "ŧ", "†"],
+        ["i", "i", "ı", "I", "ï", "!"],
+        ["p", "p", "P", "ρ"],
+        ["h", "h", "H", "ħ"],
+        ["ō", "ō", "ō", "ō", "ø", "ô", "õ"],
+        ["n", "n", "N", "η", "ɴ"],
+        ["o", "o", "o", "O", "ø", "0", "ɔ", "ö"],
+        ["n", "n", "N", "η", "ɴ"]
+      ];
+
+      const typefaces = [
+        'Arial, Helvetica, sans-serif',
+        '"Helvetica Neue", Helvetica, sans-serif',
+        'Georgia, "Times New Roman", serif',
+        '"Times New Roman", Times, serif',
+        '"Courier New", Courier, monospace',
+        'Impact, Haettenschweiler, sans-serif',
+        '"Palatino Linotype", Palatino, serif',
+        '"Trebuchet MS", sans-serif',
+        'Verdana, Geneva, sans-serif',
+        'Didot, "Bodoni MT", serif',
+        'Baskerville, "Times New Roman", serif',
+        '"Avenir Next", Avenir, sans-serif',
+        'Futura, "Century Gothic", sans-serif',
+        '"Gill Sans", "Trebuchet MS", sans-serif',
+        'Optima, "Segoe UI", sans-serif',
+        '"American Typewriter", "Courier New", serif'
+      ];
+
+      const pick = values => values[Math.floor(Math.random() * values.length)];
+      const between = (min, max) => min + Math.random() * (max - min);
+      const slots = forms.map(() => {
+        const slot = document.createElement("span");
+        slot.className = "letter-slot";
+        const glyph = document.createElement("span");
+        glyph.className = "glyph";
+        glyph.setAttribute("aria-hidden", "true");
+        slot.appendChild(glyph);
+        word.appendChild(slot);
+        return { slot, glyph };
+      });
+
+      function fitGlyph(slot, glyph, rotation, yShift) {
+        const range = document.createRange();
+        range.selectNodeContents(glyph);
+        const textWidth = range.getBoundingClientRect().width || glyph.offsetWidth || 1;
+        const slotWidth = slot.getBoundingClientRect().width;
+        const fit = Math.min(1.16, (slotWidth * .9) / textWidth);
+        const stretch = between(.9, 1.12);
+        const scaleX = Math.min(1.16, fit * stretch);
+        const scaleY = between(.94, 1.12);
+        glyph.style.transform =
+          "translate3d(0," + yShift + "vh,0) rotate(" + rotation + "deg) scale(" + scaleX + "," + scaleY + ")";
+      }
+
+      function shuffle() {
+        const mobile = window.innerWidth < 700;
+        const baseSize = Math.min(
+          window.innerHeight * (mobile ? .52 : .88),
+          window.innerWidth * (mobile ? .25 : .25)
+        );
+
+        slots.forEach(({ slot, glyph }, index) => {
+          glyph.classList.add("is-changing");
+          window.setTimeout(() => {
+            glyph.textContent = pick(forms[index]);
+            glyph.style.fontFamily = pick(typefaces);
+            glyph.style.fontSize = (baseSize * between(.78, 1.2)).toFixed(1) + "px";
+            glyph.style.fontWeight = pick([300, 400, 500, 600, 700, 800, 900]);
+            glyph.style.fontStyle = pick(["normal", "normal", "italic", "oblique"]);
+            glyph.style.letterSpacing = between(-.065, .025).toFixed(3) + "em";
+            const rotation = between(-4.5, 4.5).toFixed(2);
+            const yShift = between(-3.5, 3.5).toFixed(2);
+            fitGlyph(slot, glyph, rotation, yShift);
+            requestAnimationFrame(() => glyph.classList.remove("is-changing"));
+          }, 70 + index * 13);
+        });
+      }
+
+      word.addEventListener("click", shuffle);
+      window.addEventListener("resize", () => {
+        slots.forEach(({ slot, glyph }) => {
+          const rotation = between(-3, 3).toFixed(2);
+          const yShift = between(-2, 2).toFixed(2);
+          fitGlyph(slot, glyph, rotation, yShift);
+        });
+      });
+
+      shuffle();
+    })();
+  </script>
 </body>
 </html>
