@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1f0e9">
-  <meta name="description" content="Antiphōnon is an artist duo formed by Ailin Dong and Kathy H. Zhou. One voice answering another.">
+  <meta name="theme-color" content="#17191b">
+  <meta name="description" content="Antiphōnon is an artist duo formed by Ailin Dong and Kathy H. Zhou. A shared practice across image, sound, material and systems.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Antiphōnon — One voice answering another">
-  <meta property="og:description" content="An artist duo working across material, image, sound, systems and collective inquiry.">
+  <meta property="og:title" content="Antiphōnon — Artist Duo">
+  <meta property="og:description" content="One voice answering another. A shared practice across image, sound, material and systems.">
   <meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/b6a53976-4f46-4e83-8cd2-024effaab383/NKJ_3178.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://antiphonon.com/">
-  <title>Antiphōnon — One voice answering another</title>
+  <title>Antiphōnon — Artist Duo</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -23,192 +23,238 @@
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Antiphōnon home">
-      <img src="assets/mark.svg" alt="" width="30" height="30">
-      <span>Antiphōnon</span>
+      <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>ANTIPHŌNON</span>
     </a>
+    <div class="header-meta"><span class="live-dot"></span> ARTIST DUO <span class="meta-slash">/</span> TORONTO</div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
       <span></span><span></span>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#artists">Artists</a>
-      <a href="#cv">Selected CV</a>
-      <a href="#contact">Contact <span aria-hidden="true">↗</span></a>
+      <a href="#work"><span>01</span> Work</a>
+      <a href="#about"><span>02</span> Practice</a>
+      <a href="#artists"><span>03</span> Artists</a>
+      <a href="#info"><span>04</span> Info</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> Artist duo · Toronto / Canada</p>
+        <p class="eyebrow"><span class="eyebrow-index">[ 00 ]</span> A SHARED FREQUENCY</p>
         <h1>One voice<br>answering<br><em>another.</em></h1>
-        <p class="hero-intro">Antiphōnon is a call-and-response between artists, materials and systems. A practice of listening across difference — without forcing an ending.</p>
-        <a class="text-link" href="#work">Explore the work <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-visual" aria-label="Installation views of Antiphōnon, 2026">
-        <div class="hero-image hero-image-main">
-          <img src="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/b6a53976-4f46-4e83-8cd2-024effaab383/NKJ_3178.jpg" alt="Installation view of Antiphōnon, a six-screen video work" fetchpriority="high">
-          <span class="image-index">01 / 06</span>
+        <p class="hero-intro">Antiphōnon is an artist duo formed by Ailin Dong and Kathy H. Zhou. Working across image, sound, material and systems, we make spaces where different voices can meet without being made the same.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#work">Enter the work <span>↘</span></a>
+          <button class="trace-button" id="trace-toggle" type="button" aria-pressed="false"><span class="trace-icon">◎</span> TRACE SIGNAL</button>
         </div>
-        <div class="hero-image hero-image-detail">
-          <img src="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/84fb0d25-e576-4f5b-939e-3a22bd99cbdb/NKJ_3183.jpg" alt="Detail view of the Antiphōnon installation">
-        </div>
-        <div class="hero-caption"><span>ANTIPHŌNON, 2026</span><span>IMAGE / VOICE / RESPONSE</span></div>
-        <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="hero-footnote"><span>EST. 2026</span><span>AILIN DONG + KATHY H. ZHOU</span></div>
       </div>
-      <div class="hero-bottomline"><span>AILIN DONG & KATHY H. ZHOU</span><span>SCROLL TO LISTEN <span aria-hidden="true">↓</span></span></div>
+
+      <div class="patchboard" aria-label="Interactive diagram connecting the artists and selected projects">
+        <div class="board-topline"><span>PATCH 001 / RELATIONAL SYSTEM</span><span>LIVE ROUTING <i class="live-dot"></i></span></div>
+        <svg class="patch-cables" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true">
+          <path class="cable cable-lime" d="M185 156 H246 Q270 156 270 181 V206 H314"/>
+          <path class="cable cable-coral" d="M738 173 H780 Q800 173 800 145 V126 H827"/>
+          <path class="cable cable-blue" d="M176 249 V360 Q176 398 216 398 H255 V442"/>
+          <path class="cable cable-yellow" d="M430 455 H500 Q532 455 532 423 V396 H642 Q672 396 672 427 V472 H716"/>
+          <path class="cable cable-lime cable-thin" d="M540 204 V150 Q540 122 568 122 H672"/>
+          <circle class="cable-end end-lime" cx="314" cy="206" r="5"/>
+          <circle class="cable-end end-coral" cx="827" cy="126" r="5"/>
+          <circle class="cable-end end-blue" cx="255" cy="442" r="5"/>
+          <circle class="cable-end end-yellow" cx="716" cy="472" r="5"/>
+        </svg>
+
+        <article class="patch-node node-ailin">
+          <div class="node-bar"><span>INPUT / A</span><span class="node-led led-lime"></span></div>
+          <div class="node-body">
+            <span class="node-letter">A.</span>
+            <strong>AILIN DONG</strong>
+            <small>TEXTILE / ROBOTICS / SYSTEMS</small>
+          </div>
+          <div class="node-port port-out"><i></i> OUT 01</div>
+        </article>
+
+        <a class="patch-node node-fragments" href="#work" aria-label="Explore Fragments of Autonomy">
+          <div class="node-bar"><span>OBJECT / 01</span><span>VIDEO INSTALLATION <b class="node-led led-coral"></b></span></div>
+          <div class="node-image">
+            <img src="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/b6a53976-4f46-4e83-8cd2-024effaab383/NKJ_3178.jpg" alt="Six-screen installation view of Fragments of Autonomy" fetchpriority="high">
+            <span class="image-counter">6 CHANNELS / 3 DIPTYCHS</span>
+          </div>
+          <div class="node-footer"><strong>FRAGMENTS OF AUTONOMY</strong><span>2026 ↗</span></div>
+          <div class="node-port port-in"><i></i> IN 01</div>
+          <div class="node-port port-out"><i></i> OUT 02</div>
+        </a>
+
+        <article class="patch-node node-kathy">
+          <div class="node-bar"><span>INPUT / B</span><span class="node-led led-coral"></span></div>
+          <div class="node-body">
+            <span class="node-letter">K.</span>
+            <strong>KATHY H. ZHOU</strong>
+            <small>PAINTING / PRINT / PLAY</small>
+          </div>
+          <div class="node-port port-in"><i></i> IN 02</div>
+        </article>
+
+        <a class="patch-node node-parade" href="#grand-parade" aria-label="Explore The Grand Parade">
+          <div class="node-bar"><span>OBJECT / 02</span><span>RESEARCH-CREATION <b class="node-led led-blue"></b></span></div>
+          <div class="parade-mini">
+            <img src="assets/grand-parade.svg" alt="Diagram of breath, sensing and collective movement">
+          </div>
+          <div class="node-footer"><strong>THE GRAND PARADE / 大游行</strong><span>2026— ↗</span></div>
+          <div class="node-port port-in"><i></i> IN 03</div>
+        </a>
+
+        <div class="patch-node node-frequency">
+          <div class="node-bar"><span>BUS / 03</span><span class="node-led led-yellow"></span></div>
+          <div class="frequency-body">
+            <span class="frequency-wave">∿ ∿ ∿</span>
+            <strong>COUNTERPOINT</strong>
+            <small>DIFFERENCE → RELATION → RESPONSE</small>
+          </div>
+          <div class="node-port port-in"><i></i> IN 04</div>
+        </div>
+        <div class="board-coordinate">X 04. / Y 02. / SIGNAL ROUTED</div>
+        <div class="board-legend"><span><i class="legend-dot dot-lime"></i> MATERIAL</span><span><i class="legend-dot dot-coral"></i> IMAGE</span><span><i class="legend-dot dot-blue"></i> BREATH</span><span><i class="legend-dot dot-yellow"></i> RESPONSE</span></div>
+      </div>
+      <div class="hero-bottomline"><span>AN OPEN SYSTEM FOR SHARED INQUIRY</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
     </section>
 
-    <section class="intro-band" aria-label="Practice statement">
-      <p class="eyebrow">A shared practice</p>
-      <p class="intro-statement">Not a single voice speaking louder, but <em>two voices making room</em> for what neither could say alone.</p>
-      <div class="intro-foot"><span>TEXTILE / ROBOTICS / IMAGE / SOUND</span><span>PAINTING / PRINT / SOFT SCULPTURE / PLAY</span></div>
-    </section>
-
-    <section class="section work-section" id="work">
+    <section class="work-section section-shell" id="work">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">01 — Selected work</p>
-          <h2>Projects in<br><em>conversation.</em></h2>
-        </div>
-        <p class="section-aside">Each project begins with a tension, then makes a space for different forms of knowledge to answer one another.</p>
+        <div><p class="eyebrow"><span class="eyebrow-index">[ 01 ]</span> SELECTED OUTPUTS</p><h2>Works / <em>patches</em></h2></div>
+        <p class="section-aside">Projects are not endpoints. Each is a temporary arrangement of materials, voices, images and relations.</p>
       </div>
 
-      <article class="project project-altarpiece">
-        <div class="project-media">
-          <a class="gallery-image gallery-image-large" href="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/b6a53976-4f46-4e83-8cd2-024effaab383/NKJ_3178.jpg" data-lightbox="fragments" aria-label="View installation image">
-            <img src="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/b6a53976-4f46-4e83-8cd2-024effaab383/NKJ_3178.jpg" alt="Antiphōnon six-screen installation, 2026" loading="lazy">
-            <span class="image-open" aria-hidden="true">↗</span>
+      <article class="work-entry" id="fragments">
+        <div class="work-visual">
+          <a class="work-image work-image-main" href="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/b6a53976-4f46-4e83-8cd2-024effaab383/NKJ_3178.jpg" data-lightbox aria-label="View Fragments of Autonomy installation photograph">
+            <img src="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/b6a53976-4f46-4e83-8cd2-024effaab383/NKJ_3178.jpg" alt="Fragments of Autonomy, six-screen installation at Dupont Rail Gallery" loading="lazy">
+            <span class="image-zoom">VIEW IMAGE ↗</span>
           </a>
-          <div class="gallery-stack">
-            <a class="gallery-image" href="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/1d6f44e4-091d-4c8a-941f-b962bf533342/NKJ_3184.jpg" data-lightbox="fragments" aria-label="View installation detail">
+          <div class="work-image-row">
+            <a class="work-image" href="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/1d6f44e4-091d-4c8a-941f-b962bf533342/NKJ_3184.jpg" data-lightbox aria-label="View installation detail">
               <img src="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/1d6f44e4-091d-4c8a-941f-b962bf533342/NKJ_3184.jpg" alt="Detail of the paired video screens" loading="lazy">
-              <span class="image-open" aria-hidden="true">↗</span>
             </a>
-            <a class="gallery-image" href="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/e8650468-ad31-47e6-813a-2366d1b6b515/NKJ_3186.jpg" data-lightbox="fragments" aria-label="View installation detail">
-              <img src="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/e8650468-ad31-47e6-813a-2366d1b6b515/NKJ_3186.jpg" alt="Installation detail from Antiphōnon" loading="lazy">
-              <span class="image-open" aria-hidden="true">↗</span>
+            <a class="work-image" href="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/e8650468-ad31-47e6-813a-2366d1b6b515/NKJ_3186.jpg" data-lightbox aria-label="View installation detail">
+              <img src="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/e8650468-ad31-47e6-813a-2366d1b6b515/NKJ_3186.jpg" alt="Installation detail from Fragments of Autonomy" loading="lazy">
             </a>
+            <span class="image-row-caption">INSTALLATION VIEWS / 2026</span>
           </div>
-          <p class="media-credit">INSTALLATION VIEWS · ANTIPHŌNON, 2026</p>
         </div>
-        <div class="project-info">
-          <div class="project-meta"><span>2026</span><span>VIDEO INSTALLATION</span></div>
+        <div class="work-copy">
+          <div class="work-index"><span>01 / 02</span><span class="signal-tag"><i class="legend-dot dot-coral"></i> IMAGE + NARRATIVE</span></div>
           <h3>Fragments of Autonomy:<br><em>The Dystopian Altarpiece</em></h3>
-          <p class="project-lede">Six screens. Three diptychs. A conversation that refuses to resolve.</p>
+          <p class="work-deck">Six screens. Three diptychs. A conversation that refuses to resolve.</p>
           <p>Made for <em>Knowledge Media Arts: A Dystopian Game for Change</em>, the installation stages three tensions of shared public life: Safety and Freedom, Now and Future, Culture and Utility. Six symbolic figures — the Eye, the Ship, the Garden, the Seed, the Book and the Stamp — form paired visual chants across the gallery.</p>
-          <p>Each dialogue braids three registers: cultural and theoretical references, fictional world-building documents, and the lived testimony of young people. The work asks how values are formed, inherited and negotiated — and who gets to name the future.</p>
-          <div class="project-details">
-            <span>Dupont Rail Gallery · Toronto</span>
-            <span>With Zhenyi Li</span>
+          <p>Each dialogue braids cultural and theoretical references, fictional world-building documents, and the lived testimony of young people. The work asks how values are formed, inherited and negotiated — and who gets to name the future.</p>
+          <div class="work-specs">
+            <div><span>FORMAT</span><strong>6-channel video installation</strong></div>
+            <div><span>CONTEXT</span><strong>Dupont Rail Gallery, Toronto</strong></div>
+            <div><span>COLLABORATOR</span><strong>With Zhenyi Li</strong></div>
+            <div><span>YEAR</span><strong>2026</strong></div>
           </div>
-          <a class="text-link" href="https://www.kathyhzhou.com/home/antiphonon" target="_blank" rel="noreferrer">View project documentation <span aria-hidden="true">↗</span></a>
+          <a class="inline-link" href="https://www.kathyhzhou.com/home/antiphonon" target="_blank" rel="noreferrer">PROJECT DOCUMENTATION <span>↗</span></a>
         </div>
       </article>
 
-      <article class="project project-parade">
-        <div class="parade-visual">
-          <img src="assets/grand-parade.svg" alt="Diagrammatic drawing of breath, sound waves and a shared route">
-          <div class="parade-visual-label"><span>BREATH → DATA → MUSIC</span><span>FIELD STUDY / 2026—</span></div>
+      <article class="work-entry work-entry-reverse" id="grand-parade">
+        <div class="work-visual parade-visual">
+          <div class="parade-art">
+            <img src="assets/grand-parade.svg" alt="Original process diagram connecting breath, data and music">
+            <span class="parade-art-label">SYSTEM MAP / 001—003</span>
+          </div>
+          <div class="parade-foot"><span>BREATH → DATA → MUSIC</span><span>FIELD STUDY / 2026—</span></div>
         </div>
-        <div class="project-info">
-          <div class="project-meta"><span>2026—ONGOING</span><span>RESEARCH-CREATION / PUBLIC PERFORMANCE</span></div>
+        <div class="work-copy">
+          <div class="work-index"><span>02 / 02</span><span class="signal-tag"><i class="legend-dot dot-blue"></i> SENSOR + SOUND</span></div>
           <h3>The Grand Parade<br><em>大游行</em></h3>
-          <p class="project-lede">What if the air we share could be heard as a changing, collective score?</p>
-          <p>Developed through York University's Clean Air Living Map (CALM) research-creation project, <em>The Grand Parade</em> explores the relationship between urban air, mobility, breathing and public space. At its centre is BREATHE, a soft-sculptural wearable instrument shaped by breathing and environmental sensing. Antiphōnon develops the relational musical system; The Grand Parade is the proposed participatory public performance.</p>
-          <p>The project brings environmental sensing into dialogue with soft sculpture, sound and collective movement. Rather than offering a technological fix, it asks how environmental conditions might become perceptible — and how unequal exposure can be held within a shared experience.</p>
-          <div class="project-details">
-            <span>York University · CALM</span>
-            <span>In development</span>
+          <p class="work-deck">What if the air we share could be heard as a changing, collective score?</p>
+          <p>Developed through York University's Clean Air Living Map (CALM) research-creation project, <em>The Grand Parade</em> explores the relationship between urban air, mobility, breathing and public space.</p>
+          <p>At its centre is BREATHE, a soft-sculptural wearable instrument shaped by breathing and environmental sensing. Antiphōnon develops the relational musical system; The Grand Parade is the proposed participatory public performance.</p>
+          <div class="work-specs">
+            <div><span>FORMAT</span><strong>Research-creation / public performance</strong></div>
+            <div><span>CONTEXT</span><strong>York University · CALM</strong></div>
+            <div><span>STATUS</span><strong>In development</strong></div>
+            <div><span>YEAR</span><strong>2026—</strong></div>
           </div>
-          <a class="text-link" href="mailto:antiphonon2026@gmail.com?subject=The%20Grand%20Parade">Enquire about the project <span aria-hidden="true">↗</span></a>
+          <a class="inline-link" href="mailto:antiphonon2026@gmail.com?subject=The%20Grand%20Parade">ENQUIRE ABOUT THE PROJECT <span>↗</span></a>
         </div>
       </article>
+    </section>
 
-      <div class="future-note">
-        <span class="future-mark" aria-hidden="true">✳</span>
-        <div><p class="eyebrow">In development</p><h3>Friendly Monsters, Machines, and Aliens</h3><p>A proposed exhibition exploring kinship, estrangement and the strange forms of care that emerge between human and non-human worlds.</p></div>
-        <span class="future-year">PROPOSAL</span>
+    <section class="practice-section" id="about">
+      <div class="practice-header">
+        <p class="eyebrow"><span class="eyebrow-index">[ 02 ]</span> PRACTICE / OPERATING PRINCIPLE</p>
+        <div class="practice-stamp">NO MASTER<br>CHANNEL <span>↗</span></div>
+      </div>
+      <div class="practice-grid">
+        <h2>Not one voice<br>speaking louder.<br><em>Two voices making room.</em></h2>
+        <div class="practice-copy">
+          <p class="practice-lead">Antiphōnon means “one voice answering another.” The name comes from antiphonal choirs singing across a nave: separate voices, distinct positions, a shared space shaped by listening.</p>
+          <p>Formed while co-curating <em>Knowledge Media Arts: A Dystopian Game for Change</em> (2026), the duo developed an approach in which paired values answer one another without being forced into agreement.</p>
+          <p>Antiphōnon works across textile, robotics, AI and digital fabrication in dialogue with painting, printmaking, soft sculpture and game design. Material — fabric, paper, code, play — becomes a site where tradition, control and adaptation are negotiated.</p>
+          <p>Across installations and research-creation projects, the duo brings theory, institutional documents and lived testimony into the same field of attention. Their work asks how systems shape the ways we touch, remember, move and belong.</p>
+        </div>
+      </div>
+      <div class="principle-bus">
+        <div class="principle"><span class="principle-number">01</span><div class="principle-node"><b>DIFFERENCE</b><small>Hold distinct voices in relation.</small></div><span class="principle-port"></span></div>
+        <div class="bus-line"><i></i></div>
+        <div class="principle"><span class="principle-number">02</span><div class="principle-node"><b>MATERIAL</b><small>Let ideas become tactile, audible and lived.</small></div><span class="principle-port"></span></div>
+        <div class="bus-line"><i></i></div>
+        <div class="principle"><span class="principle-number">03</span><div class="principle-node"><b>INQUIRY</b><small>Keep the question open.</small></div><span class="principle-port"></span></div>
       </div>
     </section>
 
-    <section class="about-section" id="about">
-      <div class="about-left">
-        <p class="eyebrow">02 — About Antiphōnon</p>
-        <h2>A practice<br>of <em>answering.</em></h2>
-        <div class="about-mark" aria-hidden="true">
-          <span class="mark-a"></span><span class="mark-b"></span><span class="mark-centre">↔</span>
-        </div>
-      </div>
-      <div class="about-copy">
-        <p class="about-first">Antiphōnon means “one voice answering another.” The name comes from antiphonal choirs singing across a nave: separate voices, distinct positions, a shared space shaped by listening.</p>
-        <p>Formed while co-curating <em>Knowledge Media Arts: A Dystopian Game for Change</em> (2026), the duo developed an approach in which paired values answer one another without being forced into agreement.</p>
-        <p>Antiphōnon works across textile, robotics, AI and digital fabrication in dialogue with painting, printmaking, soft sculpture and game design. Material — fabric, paper, code, play — becomes a site where tradition, control and adaptation are negotiated.</p>
-        <p>Across installations and research-creation projects, the duo brings theory, institutional documents and lived testimony into the same field of attention. Their work asks how systems shape the ways we touch, remember, move and belong.</p>
-        <div class="about-principles">
-          <div><span>01</span><strong>Difference</strong><small>Hold distinct voices in relation.</small></div>
-          <div><span>02</span><strong>Material</strong><small>Let ideas become tactile, audible and lived.</small></div>
-          <div><span>03</span><strong>Inquiry</strong><small>Keep the question open.</small></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="artists-section" id="artists">
+    <section class="artists-section section-shell" id="artists">
       <div class="section-heading">
-        <div><p class="eyebrow">03 — The artists</p><h2>Two positions.<br><em>One exchange.</em></h2></div>
-        <p class="section-aside">Antiphōnon is co-founded by Ailin Dong and Kathy H. Zhou. Their different material languages and research methods meet through a shared commitment to collaborative inquiry.</p>
+        <div><p class="eyebrow"><span class="eyebrow-index">[ 03 ]</span> ARTISTS / TWO INPUTS</p><h2>Different sources.<br><em>Shared output.</em></h2></div>
+        <p class="section-aside">Two distinct practices enter the same field. Neither is reduced to the other.</p>
       </div>
       <div class="artist-grid">
-        <article class="artist-card">
-          <div class="artist-monogram artist-monogram-a"><span>A</span><small>01 / MATERIAL & SYSTEM</small><i aria-hidden="true">A.D.</i></div>
-          <div class="artist-bio">
-            <p class="eyebrow">Artist / Fabrication / Technology</p>
+        <article class="artist-module">
+          <div class="artist-module-top"><span>INPUT A / 001</span><span class="legend-dot dot-lime"></span></div>
+          <div class="artist-glyph glyph-a"><span>A</span><i>↗</i><small>MATERIAL / SYSTEM</small></div>
+          <div class="artist-info">
+            <p class="eyebrow">ARTIST / FABRICATION / TECHNOLOGY</p>
             <h3>Ailin Dong</h3>
             <p>Ailin Dong is a multidisciplinary artist working across robotics, textiles, interactive systems and immersive installation. Informed by migration and cultural displacement, her practice considers wayfaring and liminality as conditions of contemporary life. In Antiphōnon, she leads fabrication, sensor integration and technical deployment.</p>
-            <div class="artist-links"><a href="https://ailindong.com/" target="_blank" rel="noreferrer">Website ↗</a><a href="https://www.instagram.com/dalin_dal/" target="_blank" rel="noreferrer">Instagram ↗</a></div>
+            <div class="artist-links"><a href="https://ailindong.com/" target="_blank" rel="noreferrer">WEBSITE ↗</a><a href="https://www.instagram.com/dalin_dal/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a></div>
           </div>
         </article>
-        <article class="artist-card">
-          <div class="artist-monogram artist-monogram-k"><span>K</span><small>02 / CONCEPT & NARRATIVE</small><i aria-hidden="true">K.H.Z.</i></div>
-          <div class="artist-bio">
-            <p class="eyebrow">Artist / Research / Public programming</p>
+        <article class="artist-module">
+          <div class="artist-module-top"><span>INPUT B / 002</span><span class="legend-dot dot-coral"></span></div>
+          <div class="artist-glyph glyph-k"><span>K</span><i>↗</i><small>CONCEPT / NARRATIVE</small></div>
+          <div class="artist-info">
+            <p class="eyebrow">ARTIST / RESEARCH / PUBLIC PROGRAMMING</p>
             <h3>Kathy H. Zhou</h3>
             <p>Kathy H. Zhou is an interdisciplinary artist and researcher whose work explores identity, power and imagination through the politics and poetics of touch. Her practice spans painting, printmaking, soft sculpture, participatory design and critical game worlds. In Antiphōnon, she leads concept research, public programming and documentation.</p>
-            <div class="artist-links"><a href="https://www.kathyhzhou.com/" target="_blank" rel="noreferrer">Website ↗</a><a href="https://www.instagram.com/kathyhzhou/" target="_blank" rel="noreferrer">Instagram ↗</a></div>
+            <div class="artist-links"><a href="https://www.kathyhzhou.com/" target="_blank" rel="noreferrer">WEBSITE ↗</a><a href="https://www.instagram.com/kathyhzhou/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a></div>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="cv-section" id="cv">
-      <div class="cv-heading">
-        <p class="eyebrow">04 — Selected CV</p>
-        <h2>Shared<br><em>contexts.</em></h2>
+    <section class="info-section" id="info">
+      <div class="info-head">
+        <p class="eyebrow"><span class="eyebrow-index">[ 04 ]</span> INFO / ARCHIVE</p>
+        <h2>Signals from<br><em>the field.</em></h2>
       </div>
-      <div class="cv-content">
-        <div class="cv-row"><span class="cv-year">2026</span><div><strong>Knowledge Media Arts: A Dystopian Game for Change</strong><p>Co-curated by Kathy H. Zhou and Ailin Dong · Dupont Rail Gallery, Toronto</p></div><span class="cv-type">EXHIBITION / CURATORIAL</span></div>
-        <div class="cv-row"><span class="cv-year">2026—</span><div><strong>The Grand Parade 大游行</strong><p>Research-creation project developed through York University's Clean Air Living Map (CALM)</p></div><span class="cv-type">RESEARCH-CREATION</span></div>
-        <div class="cv-row"><span class="cv-year">2026</span><div><strong>Antiphōnon: Fragments of Autonomy</strong><p>Six-screen video installation · Knowledge Media Arts exhibition, Toronto</p></div><span class="cv-type">INSTALLATION</span></div>
-        <div class="cv-row"><span class="cv-year">ONGOING</span><div><strong>Artivition Projects</strong><p>Founding members · Canadian not-for-profit for artivism and social innovation</p></div><span class="cv-type">COLLECTIVE</span></div>
-        <div class="cv-note">For individual exhibition histories, research and publications, visit the artists' websites.</div>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact">
-      <div class="contact-top"><p class="eyebrow">05 — Contact</p><span>TORONTO, CANADA</span></div>
-      <h2>Keep the<br><em>conversation</em><br>open.</h2>
-      <a class="contact-email" href="mailto:antiphonon2026@gmail.com">antiphonon2026@gmail.com <span aria-hidden="true">↗</span></a>
-      <div class="contact-bottom">
-        <div><span class="eyebrow">Artists</span><a href="https://ailindong.com/" target="_blank" rel="noreferrer">Ailin Dong ↗</a><a href="https://www.kathyhzhou.com/" target="_blank" rel="noreferrer">Kathy H. Zhou ↗</a></div>
-        <div><span class="eyebrow">Project archive</span><a href="https://www.kathyhzhou.com/home/antiphonon" target="_blank" rel="noreferrer">Antiphōnon, 2026 ↗</a></div>
-        <div><span class="eyebrow">Correspondence</span><a href="mailto:antiphonon2026@gmail.com">Email the duo ↗</a></div>
+      <div class="info-content">
+        <div class="archive-row"><span>2026 / EXHIBITION</span><div><strong>Knowledge Media Arts: A Dystopian Game for Change</strong><small>Co-curated by Kathy H. Zhou and Ailin Dong · Dupont Rail Gallery, Toronto</small></div><span class="archive-arrow">↗</span></div>
+        <div class="archive-row"><span>2026— / RESEARCH-CREATION</span><div><strong>The Grand Parade / 大游行</strong><small>Developed through York University's Clean Air Living Map (CALM)</small></div><span class="archive-arrow">↗</span></div>
+        <div class="archive-row"><span>2026 / INSTALLATION</span><div><strong>Fragments of Autonomy: The Dystopian Altarpiece</strong><small>Six-channel video installation · Toronto</small></div><span class="archive-arrow">↗</span></div>
+        <div class="info-contact">
+          <span class="eyebrow">GENERAL ENQUIRIES / COLLABORATIONS</span>
+          <a href="mailto:antiphonon2026@gmail.com">antiphonon2026@gmail.com <b>↗</b></a>
+          <div class="info-social"><a href="https://ailindong.com/" target="_blank" rel="noreferrer">AILIN DONG ↗</a><a href="https://www.kathyhzhou.com/" target="_blank" rel="noreferrer">KATHY H. ZHOU ↗</a><a href="https://www.kathyhzhou.com/home/antiphonon" target="_blank" rel="noreferrer">PROJECT ARCHIVE ↗</a></div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="footer-brand" href="#top">Antiphōnon<span>®</span></a>
+    <a class="footer-brand" href="#top"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span> ANTIPHŌNON</a>
     <span>ONE VOICE ANSWERING ANOTHER</span>
     <span>© <span id="year">2026</span> ANTIPHŌNON</span>
     <a href="#top" class="back-top">BACK TO TOP ↑</a>
@@ -218,7 +264,6 @@
     <button class="lightbox-close" type="button" aria-label="Close image">×</button>
     <img src="" alt="">
   </dialog>
-
   <script src="assets/site.js"></script>
 </body>
 </html>
