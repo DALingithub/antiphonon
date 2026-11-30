@@ -135,14 +135,14 @@ button { color: inherit; font: inherit; }
   .site-nav a { width: 100%; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .home-main { padding: 16px 3vw; }
   .patch-canvas { min-height: 480px; height: 70svh; background-size: 18px 18px; }
-  .patch-object { min-width: 104px; min-height: 40px; padding: 0 8px; }
-  .duo-object { min-width: 120px; min-height: 46px; }
-  .link-object { min-width: 74px; }
+  .patch-object { min-width: 96px; min-height: 40px; padding: 0 8px; }
+  .duo-object { min-width: 116px; min-height: 46px; }
+  .link-object { min-width: 70px; }
   .artist-object { left: 3%; }
   .artist-object[data-object="ailin"] { top: 17%; }
   .artist-object[data-object="kathy"] { top: 77%; }
-  .duo-object { left: 37%; top: 47%; }
-  .link-object { left: 75%; }
+  .duo-object { left: 38%; top: 47%; }
+  .link-object { left: 77%; }
   .link-object[data-object="works"] { top: 17%; }
   .link-object[data-object="info"] { top: 77%; }
   .object-label { font-size: 10px; }
