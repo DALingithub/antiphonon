@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" fill="none">
+  <rect width="900" height="680" fill="#dfe1d5"/>
+  <g stroke="#727b69" stroke-width="1.4" opacity=".58">
+    <path d="M56 122H844M56 558H844M132 52V628M768 52V628"/>
+    <path d="M56 340H844" stroke-dasharray="4 10"/>
+    <circle cx="450" cy="330" r="250"/>
+    <circle cx="450" cy="330" r="206"/>
+    <circle cx="450" cy="330" r="160"/>
+  </g>
+  <g stroke="#bd482f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M144 352c43-58 72-86 124-86 48 0 68 43 112 43 38 0 49-34 84-34 42 0 56 75 101 75 39 0 52-57 94-57 31 0 53 24 96 24"/>
+    <path d="M145 390c50 43 88 63 132 63 56 0 72-47 120-47 46 0 59 36 98 36 42 0 56-56 101-56 43 0 59 34 95 34"/>
+    <path d="M348 217c18-27 35-44 64-44 33 0 52 26 72 44"/>
+    <path d="M420 173c-3-31 14-57 30-79 16 23 31 49 28 79"/>
+    <path d="M385 218h134l-18 46H404z"/>
+    <path d="M405 265l-26 63m130-63 26 63"/>
+  </g>
+  <g stroke="#20211e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M385 328c-48 25-78 62-94 106m224-106c48 25 78 62 94 106"/>
+    <path d="M450 331v162m-58-106 58 30 58-30"/>
+    <path d="M450 493c-45 0-81 17-110 48m110-48c45 0 81 17 110 48"/>
+    <path d="M340 541h220"/>
+  </g>
+  <g fill="#bd482f">
+    <circle cx="144" cy="352" r="6"/><circle cx="324" cy="309" r="6"/><circle cx="450" cy="275" r="6"/><circle cx="565" cy="350" r="6"/><circle cx="751" cy="317" r="6"/>
+    <circle cx="277" cy="453" r="5"/><circle cx="495" cy="442" r="5"/><circle cx="646" cy="454" r="5"/>
+  </g>
+  <g fill="#20211e" font-family="monospace" font-size="13" letter-spacing="2">
+    <text x="58" y="92">AIR / COMMONS</text>
+    <text x="58" y="590">01 — SENSE</text>
+    <text x="398" y="590">02 — TRANSLATE</text>
+    <text x="715" y="590">03 — RESPOND</text>
+    <text x="58" y="618" font-size="10" opacity=".65">BREATH / DATA / MUSIC / MOVEMENT</text>
+  </g>
+  <g stroke="#20211e" stroke-width="1.5" opacity=".8">
+    <path d="M70 500c18-30 36-30 54 0s36 30 54 0 36-30 54 0"/>
+    <path d="M668 150c18-30 36-30 54 0s36 30 54 0 36-30 54 0"/>
+  </g>
+</svg>
