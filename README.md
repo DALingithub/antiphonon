@@ -3,24 +3,19 @@
 Official website for Antiphōnon, the artist duo formed by Ailin Dong and Kathy H. Zhou.
 
 - Website: https://antiphonon.com
-- Repository: https://github.com/DALingithub/antiphonon
 - Hosting: GitHub Pages
-- Stack: Static HTML, CSS and JavaScript (no build step)
+- Stack: static HTML, CSS and JavaScript
 
-## Site structure
+## Pages
 
-- `index.html` — homepage
-- `works.html` — selected works index
+- `index.html` — interactive patcher-style homepage
+- `works.html` — image-led project index
 - `fragments-of-autonomy.html` — project page
 - `the-grand-parade.html` — project page
-- `about.html` — shared practice
-- `artists.html` — artist profiles
-- `contact.html` — contact information
-- `assets/site.css` — shared visual system
-- `assets/site.js` — small navigation interaction
+- `info.html` — duo information and contact
 
-## Updating the site
+## Updating
 
-Edit the relevant HTML page for content, `assets/site.css` for styling, and `assets/site.js` for interactions. Changes pushed to `main` are published by GitHub Pages.
+Edit page content in the relevant HTML file. Shared layout and styling are in `assets/site.css`; homepage patch interaction is in `assets/site.js`.
 
-The custom domain is configured through the root `CNAME` file and DNS records at Spaceship.
+The custom domain is configured through `CNAME` and DNS records at Spaceship.
