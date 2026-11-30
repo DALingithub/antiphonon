@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f1ec">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Antiphōnon">
   <link rel="canonical" href="https://antiphonon.com/">
   <title>Antiphōnon</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f2f1ec;
+      --paper: #ffffff;
       --ink: #171816;
     }
     * { box-sizing: border-box; }
@@ -25,6 +25,21 @@
     body {
       -webkit-font-smoothing: antialiased;
       text-rendering: geometricPrecision;
+    }
+    .home-nav {
+      position: fixed;
+      top: max(24px, env(safe-area-inset-top));
+      right: max(28px, env(safe-area-inset-right));
+      z-index: 10;
+      display: flex;
+      gap: 28px;
+      font: 400 14px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    .home-nav a { color: var(--ink); text-decoration: none; }
+    .home-nav a:hover, .home-nav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+    .word:focus-visible { outline: 1px solid #aaa; outline-offset: -5px; }
+    @media (max-width: 600px) {
+      .home-nav { top: max(20px, env(safe-area-inset-top)); right: max(20px, env(safe-area-inset-right)); gap: 22px; }
     }
     .stage {
       width: 100vw;
@@ -80,6 +95,7 @@
   </style>
 </head>
 <body>
+  <nav class="home-nav" aria-label="Main navigation"><a href="works.html">Works</a><a href="info.html">Info</a></nav>
   <main class="stage">
     <button class="word" id="word" type="button" aria-label="Antiphōnon. Click or tap to change the lettering."></button>
   </main>
