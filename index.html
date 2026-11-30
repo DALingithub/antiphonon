@@ -3,27 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f1ec">
-  <meta name="description" content="Antiphōnon is an artist duo formed by Ailin Dong and Kathy H. Zhou.">
+  <meta name="theme-color" content="#f1f2ee">
+  <meta name="description" content="Antiphōnon — artist duo formed by Ailin Dong and Kathy H. Zhou.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Antiphōnon — Artist Duo">
-  <meta property="og:description" content="A shared artistic practice across image, sound, material and systems.">
+  <meta property="og:title" content="Antiphōnon">
+  <meta property="og:description" content="Ailin Dong and Kathy H. Zhou.">
   <meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/b6a53976-4f46-4e83-8cd2-024effaab383/NKJ_3178.jpg">
-  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://antiphonon.com/">
-  <title>Antiphōnon — Artist Duo</title>
+  <title>Antiphōnon</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="index.html">Antiphōnon</a>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="works.html">Works</a>
-      <a href="about.html">About</a>
-      <a href="artists.html">Artists</a>
-      <a href="contact.html">Contact</a>
+      <a href="info.html">Info</a>
     </nav>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
       <span></span><span></span>
@@ -31,28 +28,47 @@
   </header>
 
   <main id="main" class="home-main">
-    <section class="home-intro">
-      <div class="home-copy">
-        <p class="eyebrow">Artist duo · Toronto</p>
-        <h1>Antiphōnon</h1>
-        <p class="home-description">Ailin Dong and Kathy H. Zhou work together across image, sound, material and systems. Their shared practice brings different voices and ways of making into relation.</p>
-        <a class="text-link" href="works.html">Selected works <span aria-hidden="true">↗</span></a>
-      </div>
-      <figure class="home-image">
-        <img src="https://images.squarespace-cdn.com/content/v1/5eb5ad9812455e318280aa07/b6a53976-4f46-4e83-8cd2-024effaab383/NKJ_3178.jpg" alt="Installation view of Fragments of Autonomy" fetchpriority="high">
-        <figcaption><span>Fragments of Autonomy</span><span>Installation view, 2026</span></figcaption>
-      </figure>
+    <section class="patch-canvas" aria-label="Interactive patch. Drag objects to rearrange them, or select an object to open its page.">
+      <svg class="patch-wires" aria-hidden="true">
+        <path class="patch-wire wire-green" data-wire="ailin-duo" data-nodes="ailin,duo"></path>
+        <path class="patch-wire wire-coral" data-wire="kathy-duo" data-nodes="kathy,duo"></path>
+        <path class="patch-wire wire-blue" data-wire="duo-works" data-nodes="duo,works"></path>
+        <path class="patch-wire wire-grey" data-wire="duo-info" data-nodes="duo,info"></path>
+      </svg>
+
+      <a class="patch-object artist-object" data-object="ailin" href="https://ailindong.com/" target="_blank" rel="noreferrer" aria-label="Ailin Dong — personal website">
+        <span class="port port-out" data-port="ailin-out"></span>
+        <span class="object-label">Ailin Dong</span>
+      </a>
+
+      <a class="patch-object artist-object" data-object="kathy" href="https://www.kathyhzhou.com/" target="_blank" rel="noreferrer" aria-label="Kathy H. Zhou — personal website">
+        <span class="port port-out" data-port="kathy-out"></span>
+        <span class="object-label">Kathy H. Zhou</span>
+      </a>
+
+      <a class="patch-object duo-object" data-object="duo" href="info.html" aria-label="Antiphōnon — information">
+        <span class="port port-in port-in-a" data-port="duo-in-a"></span>
+        <span class="port port-in port-in-b" data-port="duo-in-b"></span>
+        <span class="port port-out port-out-a" data-port="duo-out-works"></span>
+        <span class="port port-out port-out-b" data-port="duo-out-info"></span>
+        <span class="object-label">Antiphōnon</span>
+      </a>
+
+      <a class="patch-object link-object" data-object="works" href="works.html">
+        <span class="port port-in" data-port="works-in"></span>
+        <span class="object-label">Works</span>
+      </a>
+
+      <a class="patch-object link-object" data-object="info" href="info.html">
+        <span class="port port-in" data-port="info-in"></span>
+        <span class="object-label">Info</span>
+      </a>
     </section>
-    <div class="home-bottom">
-      <span>Ailin Dong &amp; Kathy H. Zhou</span>
-      <span>Independent artistic practice</span>
-    </div>
   </main>
 
   <footer class="site-footer">
-    <span>Antiphōnon</span>
-    <span>Toronto, Canada</span>
-    <span>© <span id="year">2026</span></span>
+    <span>Toronto</span>
+    <span>© <span id="year">2026</span> Antiphōnon</span>
   </footer>
   <script src="assets/site.js"></script>
 </body>
