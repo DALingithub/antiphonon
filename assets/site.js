@@ -17,32 +17,30 @@
   if (!canvas) return;
   const wires = [...canvas.querySelectorAll(".patch-wire")];
   const objects = [...canvas.querySelectorAll(".patch-object")];
+  const connections = [
+    { name: "ailin-duo", from: "ailin-out", to: "duo-in-a" },
+    { name: "kathy-duo", from: "kathy-out", to: "duo-in-b" },
+    { name: "duo-works", from: "duo-out-works", to: "works-in" },
+    { name: "duo-info", from: "duo-out-info", to: "info-in" }
+  ];
 
   const drawWires = () => {
     const bounds = canvas.getBoundingClientRect();
-    wires.forEach(wire => {
-      const [fromName, toName] = wire.dataset.wire.split("-");
-      const from = canvas.querySelector('[data-port="' + fromName + '-out"]') ||
-        canvas.querySelector('[data-port="' + fromName + '"]');
-      const to = canvas.querySelector('[data-port="' + toName + '"]');
-      if (!from || !to) return;
+    connections.forEach(connection => {
+      const wire = canvas.querySelector('[data-wire="' + connection.name + '"]');
+      const from = canvas.querySelector('[data-port="' + connection.from + '"]');
+      const to = canvas.querySelector('[data-port="' + connection.to + '"]');
+      if (!wire || !from || !to) return;
       const a = from.getBoundingClientRect();
       const b = to.getBoundingClientRect();
       const x1 = a.left + a.width / 2 - bounds.left;
       const y1 = a.top + a.height / 2 - bounds.top;
       const x2 = b.left + b.width / 2 - bounds.left;
       const y2 = b.top + b.height / 2 - bounds.top;
-      const curve = Math.max(42, Math.abs(x2 - x1) * .42);
+      const curve = Math.max(34, Math.abs(x2 - x1) * .42);
       wire.setAttribute("d", "M " + x1 + " " + y1 + " C " + (x1 + curve) + " " + y1 + ", " + (x2 - curve) + " " + y2 + ", " + x2 + " " + y2);
     });
   };
-
-  const connections = [
-    ["ailin", "duo", "ailin-duo"],
-    ["kathy", "duo", "kathy-duo"],
-    ["duo", "works", "duo-works"],
-    ["duo", "info", "duo-info"]
-  ];
 
   const activate = name => {
     wires.forEach(wire => {
@@ -86,17 +84,14 @@
       if (!drag) return;
       if (drag.moved) {
         suppressClick = true;
-        window.setTimeout(() => { suppressClick = false; }, 120);
+        window.setTimeout(() => { suppressClick = false; }, 150);
       }
       drag = null;
     };
     object.addEventListener("pointerup", finishDrag);
     object.addEventListener("pointercancel", finishDrag);
     object.addEventListener("click", event => {
-      if (suppressClick) {
-        event.preventDefault();
-        return;
-      }
+      if (suppressClick) event.preventDefault();
     });
   });
 
