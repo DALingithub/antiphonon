@@ -220,7 +220,12 @@
     if (root.nodeType === Node.ELEMENT_NODE && root.matches("[placeholder],[title],[aria-label]")) elements.push(root);
     if (root.querySelectorAll) elements.push(...root.querySelectorAll("[placeholder],[title],[aria-label]"));
     elements.forEach(el => attrs.forEach(attr => {
-      if (el.hasAttribute(attr)) el.setAttribute(attr, translateValue(el.getAttribute(attr), lang));
+      if (!el.hasAttribute(attr)) return;
+      const current = el.getAttribute(attr);
+      const translated = translateValue(current, lang);
+      // Avoid writing an unchanged value: the MutationObserver watches these
+      // attributes, and redundant writes can create an endless observer loop.
+      if (translated !== current) el.setAttribute(attr, translated);
     }));
   }
 
