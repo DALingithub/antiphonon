@@ -270,7 +270,12 @@
       if (record.type === "attributes") translateAttributes(record.target,language);
     });
   });
-  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","title","aria-label"]});
+  // Static pages do not need a MutationObserver. Keeping it off those pages
+  // prevents background DOM work from affecting basic navigation. The live
+  // audio patch opts in because it updates status text while running.
+  if (document.body.hasAttribute("data-live-translation")) {
+    observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+  }
 
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
