@@ -8,90 +8,46 @@
   <link rel="canonical" href="https://antiphonon.com/">
   <title>Antiphōnon</title>
   <style>
-    :root {
-      color-scheme: light;
-      --paper: #ffffff;
-      --ink: #171816;
-    }
+    :root { color-scheme: light; --paper: #ffffff; --ink: #171816; }
     * { box-sizing: border-box; }
-    html, body {
-      width: 100%;
-      height: 100%;
-      min-height: 100%;
-      margin: 0;
-      overflow: hidden;
-      background: var(--paper);
-    }
-    body {
-      -webkit-font-smoothing: antialiased;
-      text-rendering: geometricPrecision;
-    }
+    html, body { width:100%; height:100%; min-height:100%; margin:0; overflow:hidden; background:var(--paper); }
+    body { -webkit-font-smoothing:antialiased; text-rendering:geometricPrecision; }
     .home-nav {
-      position: fixed;
-      top: max(24px, env(safe-area-inset-top));
-      right: max(28px, env(safe-area-inset-right));
-      z-index: 10;
-      display: flex;
-      gap: 28px;
-      font: 400 14px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      position:fixed; top:max(24px,env(safe-area-inset-top)); right:max(28px,env(safe-area-inset-right));
+      z-index:10; display:flex; gap:28px;
+      font:400 14px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;
     }
-    .home-nav a { color: var(--ink); text-decoration: none; }
-    .home-nav a:hover, .home-nav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
-    .word:focus-visible { outline: 1px solid #aaa; outline-offset: -5px; }
-    @media (max-width: 600px) {
-      .home-nav { top: max(20px, env(safe-area-inset-top)); right: max(20px, env(safe-area-inset-right)); gap: 22px; }
-    }
-    .stage {
-      width: 100vw;
-      width: 100dvw;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-    }
+    .home-nav a { color:var(--ink); text-decoration:none; }
+    .home-nav a:hover,.home-nav a:focus-visible { text-decoration:underline; text-underline-offset:4px; }
+    .stage { width:100vw; width:100dvw; height:100vh; height:100dvh; overflow:hidden; }
     .word {
-      appearance: none;
-      -webkit-appearance: none;
-      display: grid;
-      grid-template-columns: repeat(10, minmax(0, 1fr));
-      align-items: center;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      padding: 0 .25vw;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      color: var(--ink);
-      cursor: pointer;
-      outline: none;
-      -webkit-tap-highlight-color: transparent;
+      appearance:none; -webkit-appearance:none; display:grid;
+      grid-template-columns:repeat(10,minmax(0,1fr)); align-items:center;
+      width:100%; height:100%; margin:0; padding:0 .25vw;
+      border:0; border-radius:0; background:transparent; color:var(--ink);
+      cursor:crosshair; outline:none; -webkit-tap-highlight-color:transparent;
     }
+    .word:focus-visible { outline:1px solid #aaa; outline-offset:-5px; }
     .letter-slot {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 0;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
+      display:flex; align-items:center; justify-content:center;
+      min-width:0; width:100%; height:100%; overflow:visible; pointer-events:none;
     }
     .glyph {
-      display: block;
-      color: var(--ink);
-      white-space: nowrap;
-      line-height: .78;
-      transform-origin: center;
-      will-change: transform, opacity;
-      transition:
-        transform 650ms cubic-bezier(.2,.7,.2,1),
-        opacity 180ms ease,
-        font-size 650ms cubic-bezier(.2,.7,.2,1);
-      user-select: none;
+      display:block; color:var(--ink); white-space:nowrap; line-height:.78;
+      transform-origin:center;
+      transform:translate3d(var(--magnet-x,0px),calc(var(--base-y,0vh) + var(--magnet-y,0px)),0)
+        rotate(var(--rotation,0deg)) scale(var(--fit-x,1),var(--fit-y,1)) scale(var(--hover-scale,1));
+      will-change:transform,opacity;
+      transition:transform 260ms cubic-bezier(.2,.75,.2,1),opacity 180ms ease,font-size 550ms cubic-bezier(.2,.7,.2,1);
+      user-select:none; pointer-events:auto;
     }
-    .glyph.is-changing { opacity: 0; }
-    @media (prefers-reduced-motion: reduce) {
-      .glyph { transition: none; }
+    .glyph.is-changing { opacity:0; }
+    .glyph.is-hovered { --hover-scale:1.24; cursor:pointer; }
+    @media (max-width:600px) {
+      .home-nav { top:max(20px,env(safe-area-inset-top)); right:max(20px,env(safe-area-inset-right)); gap:22px; }
+      .glyph.is-hovered { --hover-scale:1.12; }
     }
+    @media (prefers-reduced-motion:reduce) { .glyph { transition:none; } }
   </style>
 </head>
 <body>
@@ -103,99 +59,113 @@
   <script>
     (() => {
       const word = document.getElementById("word");
-
       const forms = [
-        ["A", "A", "Λ", "∆", "Ⱥ"],
-        ["n", "n", "N", "η", "ɴ"],
-        ["t", "t", "T", "ŧ", "†"],
-        ["i", "i", "ı", "I", "ï", "!"],
-        ["p", "p", "P", "ρ"],
-        ["h", "h", "H", "ħ"],
-        ["ō", "ō", "ō", "ō", "ø", "ô", "õ"],
-        ["n", "n", "N", "η", "ɴ"],
-        ["o", "o", "o", "O", "ø", "0", "ɔ", "ö"],
-        ["n", "n", "N", "η", "ɴ"]
+        ["A","A","Λ","∆","Ⱥ"], ["n","n","N","η","ɴ"], ["t","t","T","ŧ","†"],
+        ["i","i","ı","I","ï","!"], ["p","p","P","ρ"], ["h","h","H","ħ"],
+        ["ō","ō","ō","ō","ø","ô","õ"], ["n","n","N","η","ɴ"],
+        ["o","o","o","O","ø","0","ɔ","ö"], ["n","n","N","η","ɴ"]
       ];
-
       const typefaces = [
-        'Arial, Helvetica, sans-serif',
-        '"Helvetica Neue", Helvetica, sans-serif',
-        'Georgia, "Times New Roman", serif',
-        '"Times New Roman", Times, serif',
-        '"Courier New", Courier, monospace',
-        'Impact, Haettenschweiler, sans-serif',
-        '"Palatino Linotype", Palatino, serif',
-        '"Trebuchet MS", sans-serif',
-        'Verdana, Geneva, sans-serif',
-        'Didot, "Bodoni MT", serif',
-        'Baskerville, "Times New Roman", serif',
-        '"Avenir Next", Avenir, sans-serif',
-        'Futura, "Century Gothic", sans-serif',
-        '"Gill Sans", "Trebuchet MS", sans-serif',
-        'Optima, "Segoe UI", sans-serif',
-        '"American Typewriter", "Courier New", serif'
+        'Arial, Helvetica, sans-serif','"Helvetica Neue", Helvetica, sans-serif',
+        'Georgia, "Times New Roman", serif','"Times New Roman", Times, serif',
+        '"Courier New", Courier, monospace','Impact, Haettenschweiler, sans-serif',
+        '"Palatino Linotype", Palatino, serif','"Trebuchet MS", sans-serif',
+        'Verdana, Geneva, sans-serif','Didot, "Bodoni MT", serif',
+        'Baskerville, "Times New Roman", serif','"Avenir Next", Avenir, sans-serif',
+        'Futura, "Century Gothic", sans-serif','"Gill Sans", "Trebuchet MS", sans-serif',
+        'Optima, "Segoe UI", sans-serif','"American Typewriter", "Courier New", serif'
       ];
+      const pick = values => values[Math.floor(Math.random()*values.length)];
+      const between = (min,max) => min + Math.random()*(max-min);
+      const baseSize = () => Math.min(window.innerHeight*(window.innerWidth<700?.52:.88),window.innerWidth*.25);
 
-      const pick = values => values[Math.floor(Math.random() * values.length)];
-      const between = (min, max) => min + Math.random() * (max - min);
-      const slots = forms.map(() => {
-        const slot = document.createElement("span");
-        slot.className = "letter-slot";
-        const glyph = document.createElement("span");
-        glyph.className = "glyph";
-        glyph.setAttribute("aria-hidden", "true");
-        slot.appendChild(glyph);
-        word.appendChild(slot);
-        return { slot, glyph };
+      const states = forms.map((choices,index) => {
+        const slot=document.createElement("span"); slot.className="letter-slot";
+        const glyph=document.createElement("span"); glyph.className="glyph";
+        glyph.setAttribute("aria-hidden","true"); slot.appendChild(glyph); word.appendChild(slot);
+        const state={slot,glyph,choices,index,current:choices[0],timer:null};
+
+        glyph.addEventListener("pointerenter",() => {
+          if (window.matchMedia("(hover: none)").matches) return;
+          glyph.classList.add("is-hovered");
+          const alternatives=choices.filter(form=>form!==state.current);
+          if(alternatives.length) glyph.textContent=pick(alternatives);
+          glyph.style.fontFamily=pick(typefaces);
+          glyph.style.fontStyle=pick(["italic","oblique","normal"]);
+          fitGlyph(state,between(-3,3),between(-2,2));
+        });
+        glyph.addEventListener("pointerleave",() => {
+          glyph.classList.remove("is-hovered");
+          glyph.textContent=state.current;
+          fitGlyph(state,between(-3,3),between(-2,2));
+        });
+        return state;
       });
 
-      function fitGlyph(slot, glyph, rotation, yShift) {
-        const range = document.createRange();
-        range.selectNodeContents(glyph);
-        const textWidth = range.getBoundingClientRect().width || glyph.offsetWidth || 1;
-        const slotWidth = slot.getBoundingClientRect().width;
-        const fit = Math.min(1.16, (slotWidth * .9) / textWidth);
-        const stretch = between(.9, 1.12);
-        const scaleX = Math.min(1.16, fit * stretch);
-        const scaleY = between(.94, 1.12);
-        glyph.style.transform =
-          "translate3d(0," + yShift + "vh,0) rotate(" + rotation + "deg) scale(" + scaleX + "," + scaleY + ")";
+      function fitGlyph(state,rotation,yShift) {
+        const {slot,glyph}=state;
+        const textWidth=glyph.offsetWidth||1;
+        const slotWidth=slot.clientWidth||1;
+        const fit=Math.min(1.16,(slotWidth*.9)/textWidth);
+        glyph.style.setProperty("--fit-x",Math.min(1.16,fit*between(.94,1.12)));
+        glyph.style.setProperty("--fit-y",between(.94,1.12));
+        glyph.style.setProperty("--rotation",rotation+"deg");
+        glyph.style.setProperty("--base-y",yShift+"vh");
       }
 
-      function shuffle() {
-        const mobile = window.innerWidth < 700;
-        const baseSize = Math.min(
-          window.innerHeight * (mobile ? .52 : .88),
-          window.innerWidth * (mobile ? .25 : .25)
-        );
-
-        slots.forEach(({ slot, glyph }, index) => {
-          glyph.classList.add("is-changing");
+      function changeGlyph(state,delay=0) {
+        window.clearTimeout(state.timer);
+        window.setTimeout(() => {
+          state.glyph.classList.add("is-changing");
           window.setTimeout(() => {
-            glyph.textContent = pick(forms[index]);
-            glyph.style.fontFamily = pick(typefaces);
-            glyph.style.fontSize = (baseSize * between(.78, 1.2)).toFixed(1) + "px";
-            glyph.style.fontWeight = pick([300, 400, 500, 600, 700, 800, 900]);
-            glyph.style.fontStyle = pick(["normal", "normal", "italic", "oblique"]);
-            glyph.style.letterSpacing = between(-.065, .025).toFixed(3) + "em";
-            const rotation = between(-4.5, 4.5).toFixed(2);
-            const yShift = between(-3.5, 3.5).toFixed(2);
-            fitGlyph(slot, glyph, rotation, yShift);
-            requestAnimationFrame(() => glyph.classList.remove("is-changing"));
-          }, 70 + index * 13);
-        });
+            state.current=pick(state.choices);
+            state.glyph.textContent=state.current;
+            state.glyph.style.fontFamily=pick(typefaces);
+            state.glyph.style.fontSize=(baseSize()*between(.78,1.2)).toFixed(1)+"px";
+            state.glyph.style.fontWeight=pick([300,400,500,600,700,800,900]);
+            state.glyph.style.fontStyle=pick(["normal","normal","italic","oblique"]);
+            state.glyph.style.letterSpacing=between(-.065,.025).toFixed(3)+"em";
+            fitGlyph(state,between(-4.5,4.5),between(-3.5,3.5));
+            if(state.glyph.matches(":hover")) {
+              const alternatives=state.choices.filter(form=>form!==state.current);
+              if(alternatives.length) state.glyph.textContent=pick(alternatives);
+            }
+            requestAnimationFrame(()=>state.glyph.classList.remove("is-changing"));
+            state.timer=window.setTimeout(()=>changeGlyph(state),between(1500,4800));
+          },110);
+        },delay);
       }
 
-      word.addEventListener("click", shuffle);
-      window.addEventListener("resize", () => {
-        slots.forEach(({ slot, glyph }) => {
-          const rotation = between(-3, 3).toFixed(2);
-          const yShift = between(-2, 2).toFixed(2);
-          fitGlyph(slot, glyph, rotation, yShift);
+      function reshuffleAll() { states.forEach((state,index)=>changeGlyph(state,index*55)); }
+      word.addEventListener("click",reshuffleAll);
+
+      word.addEventListener("pointermove",event => {
+        if(event.pointerType!=="mouse") return;
+        const radius=190;
+        states.forEach(({glyph}) => {
+          const rect=glyph.getBoundingClientRect();
+          const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
+          const dx=cx-event.clientX, dy=cy-event.clientY;
+          const distance=Math.sqrt(dx*dx+dy*dy);
+          const strength=Math.max(0,1-distance/radius);
+          const angle=Math.atan2(dy,dx);
+          glyph.style.setProperty("--magnet-x",(Math.cos(angle)*strength*24).toFixed(2)+"px");
+          glyph.style.setProperty("--magnet-y",(Math.sin(angle)*strength*20).toFixed(2)+"px");
+          if(!glyph.classList.contains("is-hovered"))
+            glyph.style.setProperty("--hover-scale",(1+strength*.16).toFixed(3));
         });
       });
 
-      shuffle();
+      word.addEventListener("pointerleave",() => {
+        states.forEach(({glyph}) => {
+          glyph.style.setProperty("--magnet-x","0px");
+          glyph.style.setProperty("--magnet-y","0px");
+          if(!glyph.classList.contains("is-hovered")) glyph.style.setProperty("--hover-scale","1");
+        });
+      });
+
+      window.addEventListener("resize",() => states.forEach(state=>fitGlyph(state,between(-3,3),between(-2,2))));
+      states.forEach((state,index)=>changeGlyph(state,index*90));
     })();
   </script>
 </body>
