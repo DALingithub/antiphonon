@@ -5,6 +5,37 @@
   const stage = document.querySelector(".stage");
   if (!word || !stage) return;
 
+  // The homepage has its own tiny language switch. It deliberately does not
+  // load the shared site.js MutationObserver used by the interactive patch pages.
+  const languageButton = document.querySelector("[data-language-toggle]");
+  const homeLinks = Array.from(document.querySelectorAll(".home-nav a"));
+  let language = "en";
+  try {
+    language = localStorage.getItem("antiphonon-language") === "zh" ? "zh" : "en";
+  } catch (_) {}
+  const homeLabels = { Works: "作品", Info: "介绍" };
+  function applyHomeLanguage() {
+    document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+    homeLinks.forEach(link => {
+      const english = link.dataset.englishLabel || link.textContent.trim();
+      link.dataset.englishLabel = english;
+      link.textContent = language === "zh" ? (homeLabels[english] || english) : english;
+    });
+    if (languageButton) {
+      languageButton.textContent = language === "zh" ? "EN" : "中文";
+      languageButton.setAttribute("aria-label", language === "zh" ? "Switch to English" : "切换到中文");
+    }
+    document.title = language === "zh" ? "首页 — Antiphōnon" : "Antiphōnon";
+  }
+  if (languageButton) {
+    languageButton.addEventListener("click", () => {
+      language = language === "en" ? "zh" : "en";
+      try { localStorage.setItem("antiphonon-language", language); } catch (_) {}
+      applyHomeLanguage();
+    });
+  }
+  applyHomeLanguage();
+
   const variants = [
     ["A", "Λ", "∆", "Ⱥ", "Ä"],
     ["n", "N", "η", "ɴ", "ñ"],
