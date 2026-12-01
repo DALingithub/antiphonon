@@ -161,3 +161,17 @@ button { color: inherit; font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.lang-toggle {
+  border: 0;
+  padding: 5px 0;
+  margin: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 400 11px/1 var(--sans);
+  cursor: pointer;
+}
+.lang-toggle:hover { color: var(--accent); }
+@media (max-width: 560px) {
+  .lang-toggle { padding: 8px 2px; font-size: 11px; }
+}
