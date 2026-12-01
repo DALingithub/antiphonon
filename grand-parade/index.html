@@ -150,7 +150,7 @@ input[type=range] { width:100%; height:14px; accent-color:var(--blue); cursor:po
 </style>
 
 </head>
-<body>
+<body data-live-translation="true">
 <header><div class="container"><div class="masthead"><strong>THE GRAND PARADE</strong><span class="lab">ANTIPHŌNON / AUDIO PATCH</span></div><div class="site-tools">
   <a href="../index.html">ANTIPHŌNON</a>
   <a class="site-works-link" href="../works.html">WORKS</a>
@@ -638,6 +638,6 @@ input[type=range] { width:100%; height:14px; accent-color:var(--blue); cursor:po
   window.addEventListener('pagehide',()=>{if(audioTimer)clearInterval(audioTimer);if(dataTimer)clearInterval(dataTimer);if(paintTimer)cancelAnimationFrame(paintTimer);if(ctx)ctx.close().catch(()=>{});});
 })();
 </script>
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=20261201-debug3"></script>
 </body>
 </html>
