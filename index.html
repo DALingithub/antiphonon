@@ -28,6 +28,8 @@
       cursor:crosshair; outline:none; -webkit-tap-highlight-color:transparent;
     }
     .word:focus-visible { outline:1px solid #aaa; outline-offset:-5px; }
+    .fallback-word { grid-column:1 / -1; align-self:center; justify-self:center; white-space:nowrap; font:500 clamp(3rem,18vw,24rem)/.85 Arial,Helvetica,sans-serif; letter-spacing:-.075em; }
+    html.js-ready .fallback-word { display:none; }
     .letter-slot {
       display:flex; align-items:center; justify-content:center;
       min-width:0; width:100%; height:100%; overflow:visible; pointer-events:none;
@@ -53,7 +55,7 @@
 <body>
   <nav class="home-nav" aria-label="Main navigation"><a href="works.html">Works</a><a href="info.html">Info</a><button class="lang-toggle" type="button" data-language-toggle>中文</button></nav>
   <main class="stage">
-    <button class="word" id="word" type="button" aria-label="Antiphōnon. Click or tap to change the lettering."></button>
+    <button class="word" id="word" type="button" aria-label="Antiphōnon. Click or tap to change the lettering."><span class="fallback-word" aria-hidden="true">Antiphōnon</span></button>
   </main>
 
   <script>
@@ -84,6 +86,13 @@
         const glyph=document.createElement("span"); glyph.className="glyph";
         glyph.setAttribute("aria-hidden","true"); slot.appendChild(glyph); word.appendChild(slot);
         const state={slot,glyph,choices,index,current:choices[0],timer:null};
+        glyph.textContent=state.current;
+        glyph.style.fontFamily=pick(typefaces);
+        glyph.style.fontSize=(baseSize()*between(.78,1.2)).toFixed(1)+"px";
+        glyph.style.fontWeight=pick([300,400,500,600,700,800,900]);
+        glyph.style.fontStyle=pick(["normal","normal","italic","oblique"]);
+        glyph.style.letterSpacing=between(-.065,.025).toFixed(3)+"em";
+        fitGlyph(state,between(-4.5,4.5),between(-3.5,3.5));
 
         glyph.addEventListener("pointerenter",() => {
           if (window.matchMedia("(hover: none)").matches) return;
@@ -133,6 +142,8 @@
           },110);
         },delay);
       }
+
+      document.documentElement.classList.add("js-ready");
 
       function reshuffleAll() { states.forEach((state,index)=>changeGlyph(state,index*55)); }
       word.addEventListener("click",reshuffleAll);
