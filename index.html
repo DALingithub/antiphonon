@@ -77,7 +77,7 @@
       ];
       const pick = values => values[Math.floor(Math.random()*values.length)];
       const between = (min,max) => min + Math.random()*(max-min);
-      const baseSize = () => Math.min(window.innerHeight*(window.innerWidth<700?.52:.88),window.innerWidth*.25);
+      const baseSize = () => Math.min(window.innerHeight*(window.innerWidth < 700 ? 0.52 : 0.88),window.innerWidth*.25);
 
       const states = forms.map((choices,index) => {
         const slot=document.createElement("span"); slot.className="letter-slot";
@@ -90,8 +90,6 @@
           glyph.classList.add("is-hovered");
           const alternatives=choices.filter(form=>form!==state.current);
           if(alternatives.length) glyph.textContent=pick(alternatives);
-          glyph.style.fontFamily=pick(typefaces);
-          glyph.style.fontStyle=pick(["italic","oblique","normal"]);
           fitGlyph(state,between(-3,3),between(-2,2));
         });
         glyph.addEventListener("pointerleave",() => {
