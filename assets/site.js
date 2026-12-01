@@ -2,6 +2,9 @@
   const enToZh = {
     "Skip to content":"跳转到正文",
     "Works":"作品",
+    "WORKS":"作品",
+    "Interactive work":"交互作品",
+    "ABS / timbre · Δ / rhythmic change · GROUP / interaction · 01: clean → calm / PM ↑ → restless":"绝对值 / 音色 · 变化 Δ / 节奏变化 · 组间差异 / 互动 · 01：洁净 → 平静 / PM ↑ → 不安",
     "Info":"介绍",
     "Video installation":"录像装置",
     "Research-creation":"研究创作",
