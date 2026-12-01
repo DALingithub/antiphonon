@@ -61,120 +61,186 @@
   <script>
     (() => {
       const word = document.getElementById("word");
+      if (!word) return;
+
       const forms = [
         ["A","A","Λ","∆","Ⱥ"], ["n","n","N","η","ɴ"], ["t","t","T","ŧ","†"],
         ["i","i","ı","I","ï","!"], ["p","p","P","ρ"], ["h","h","H","ħ"],
         ["ō","ō","ō","ō","ø","ô","õ"], ["n","n","N","η","ɴ"],
         ["o","o","o","O","ø","0","ɔ","ö"], ["n","n","N","η","ɴ"]
       ];
-      const typefaces = [
-        'Arial, Helvetica, sans-serif','"Helvetica Neue", Helvetica, sans-serif',
-        'Georgia, "Times New Roman", serif','"Times New Roman", Times, serif',
-        '"Courier New", Courier, monospace','Impact, Haettenschweiler, sans-serif',
-        '"Palatino Linotype", Palatino, serif','"Trebuchet MS", sans-serif',
-        'Verdana, Geneva, sans-serif','Didot, "Bodoni MT", serif',
-        'Baskerville, "Times New Roman", serif','"Avenir Next", Avenir, sans-serif',
-        'Futura, "Century Gothic", sans-serif','"Gill Sans", "Trebuchet MS", sans-serif',
-        'Optima, "Segoe UI", sans-serif','"American Typewriter", "Courier New", serif'
+
+      const fonts = [
+        'Arial, Helvetica, sans-serif',
+        '"Helvetica Neue", Helvetica, sans-serif',
+        'Georgia, "Times New Roman", serif',
+        '"Times New Roman", Times, serif',
+        '"Courier New", Courier, monospace',
+        'Impact, Haettenschweiler, sans-serif',
+        '"Palatino Linotype", Palatino, serif',
+        '"Trebuchet MS", sans-serif',
+        'Verdana, Geneva, sans-serif',
+        'Didot, "Bodoni MT", serif',
+        'Baskerville, "Times New Roman", serif',
+        '"Avenir Next", Avenir, sans-serif',
+        'Futura, "Century Gothic", sans-serif',
+        '"Gill Sans", "Trebuchet MS", sans-serif',
+        'Optima, "Segoe UI", sans-serif',
+        '"American Typewriter", "Courier New", serif'
       ];
-      const pick = values => values[Math.floor(Math.random()*values.length)];
-      const between = (min,max) => min + Math.random()*(max-min);
-      const baseSize = () => Math.min(window.innerHeight*(window.innerWidth < 700 ? 0.52 : 0.88),window.innerWidth*.25);
 
-      const states = forms.map((choices,index) => {
-        const slot=document.createElement("span"); slot.className="letter-slot";
-        const glyph=document.createElement("span"); glyph.className="glyph";
-        glyph.setAttribute("aria-hidden","true"); slot.appendChild(glyph); word.appendChild(slot);
-        const state={slot,glyph,choices,index,current:choices[0],timer:null};
-        glyph.textContent=state.current;
-        glyph.style.fontFamily=pick(typefaces);
-        glyph.style.fontSize=(baseSize()*between(.78,1.2)).toFixed(1)+"px";
-        glyph.style.fontWeight=pick([300,400,500,600,700,800,900]);
-        glyph.style.fontStyle=pick(["normal","normal","italic","oblique"]);
-        glyph.style.letterSpacing=between(-.065,.025).toFixed(3)+"em";
-        fitGlyph(state,between(-4.5,4.5),between(-3.5,3.5));
+      const pick = list => list[Math.floor(Math.random() * list.length)];
+      const between = (min, max) => min + Math.random() * (max - min);
+      const baseSize = () => Math.min(
+        window.innerHeight * (window.innerWidth < 700 ? 0.52 : 0.88),
+        window.innerWidth * 0.25
+      );
+      const states = [];
 
-        glyph.addEventListener("pointerenter",() => {
-          if (window.matchMedia("(hover: none)").matches) return;
-          glyph.classList.add("is-hovered");
-          const alternatives=choices.filter(form=>form!==state.current);
-          if(alternatives.length) glyph.textContent=pick(alternatives);
-          fitGlyph(state,between(-3,3),between(-2,2));
-        });
-        glyph.addEventListener("pointerleave",() => {
-          glyph.classList.remove("is-hovered");
-          glyph.textContent=state.current;
-          fitGlyph(state,between(-3,3),between(-2,2));
-        });
-        return state;
-      });
-
-      function fitGlyph(state,rotation,yShift) {
-        const {slot,glyph}=state;
-        const textWidth=glyph.offsetWidth||1;
-        const slotWidth=slot.clientWidth||1;
-        const fit=Math.min(1.16,(slotWidth*.9)/textWidth);
-        glyph.style.setProperty("--fit-x",Math.min(1.16,fit*between(.94,1.12)));
-        glyph.style.setProperty("--fit-y",between(.94,1.12));
-        glyph.style.setProperty("--rotation",rotation+"deg");
-        glyph.style.setProperty("--base-y",yShift+"vh");
+      function fit(state) {
+        const width = state.glyph.getBoundingClientRect().width || 1;
+        const available = state.slot.clientWidth * 0.9;
+        state.fitX = Math.min(1.2, available / width);
       }
 
-      function changeGlyph(state,delay=0) {
-        window.clearTimeout(state.timer);
+      function place(state, dx = 0, dy = 0, force = 0) {
+        const proximityScale = 1 + force * 0.24;
+        const hoverScale = state.hovered ? 1.16 : 1;
+        const scaleX = state.fitX * proximityScale * hoverScale;
+        const scaleY = state.scaleY * proximityScale * hoverScale;
+        state.glyph.style.transform =
+          "translate3d(" + (dx) + "px," + (state.y + dy) + "px,0) " +
+          "rotate(" + (state.rotation + force * 2) + "deg) " +
+          "scale(" + scaleX + "," + scaleY + ")";
+      }
+
+      function setAppearance(state, nextCharacter) {
+        state.current = nextCharacter || pick(state.forms);
+        state.font = pick(fonts);
+        state.size = baseSize() * between(0.78, 1.2);
+        state.weight = pick([300, 400, 500, 600, 700, 800, 900]);
+        state.style = pick(["normal", "normal", "italic", "oblique"]);
+        state.spacing = between(-0.065, 0.025);
+        state.rotation = between(-4.5, 4.5);
+        state.y = between(-0.018, 0.018) * window.innerHeight;
+        state.scaleY = between(0.94, 1.12);
+
+        state.glyph.textContent = state.current;
+        state.glyph.style.fontFamily = state.font;
+        state.glyph.style.fontSize = state.size.toFixed(1) + "px";
+        state.glyph.style.fontWeight = state.weight;
+        state.glyph.style.fontStyle = state.style;
+        state.glyph.style.letterSpacing = state.spacing.toFixed(3) + "em";
+        fit(state);
+        place(state);
+      }
+
+      function change(state) {
+        state.glyph.style.opacity = "0.15";
         window.setTimeout(() => {
-          state.glyph.classList.add("is-changing");
-          window.setTimeout(() => {
-            state.current=pick(state.choices);
-            state.glyph.textContent=state.current;
-            state.glyph.style.fontFamily=pick(typefaces);
-            state.glyph.style.fontSize=(baseSize()*between(.78,1.2)).toFixed(1)+"px";
-            state.glyph.style.fontWeight=pick([300,400,500,600,700,800,900]);
-            state.glyph.style.fontStyle=pick(["normal","normal","italic","oblique"]);
-            state.glyph.style.letterSpacing=between(-.065,.025).toFixed(3)+"em";
-            fitGlyph(state,between(-4.5,4.5),between(-3.5,3.5));
-            if(state.glyph.matches(":hover")) {
-              const alternatives=state.choices.filter(form=>form!==state.current);
-              if(alternatives.length) state.glyph.textContent=pick(alternatives);
-            }
-            requestAnimationFrame(()=>state.glyph.classList.remove("is-changing"));
-            state.timer=window.setTimeout(()=>changeGlyph(state),between(1500,4800));
-          },110);
-        },delay);
+          setAppearance(state);
+          if (state.hovered) showHoverForm(state);
+          requestAnimationFrame(() => { state.glyph.style.opacity = "1"; });
+          schedule(state);
+        }, 130);
       }
 
-      document.documentElement.classList.add("js-ready");
+      function schedule(state) {
+        window.clearTimeout(state.timer);
+        state.timer = window.setTimeout(
+          () => change(state),
+          between(1400, 4200)
+        );
+      }
 
-      function reshuffleAll() { states.forEach((state,index)=>changeGlyph(state,index*55)); }
-      word.addEventListener("click",reshuffleAll);
+      function showHoverForm(state) {
+        const alternatives = state.forms.filter(form => form !== state.current);
+        state.glyph.textContent = alternatives.length ? pick(alternatives) : state.current;
+        state.glyph.style.fontFamily = pick(fonts);
+        fit(state);
+      }
 
-      word.addEventListener("pointermove",event => {
-        if(event.pointerType!=="mouse") return;
-        const radius=190;
-        states.forEach(({glyph}) => {
-          const rect=glyph.getBoundingClientRect();
-          const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
-          const dx=cx-event.clientX, dy=cy-event.clientY;
-          const distance=Math.sqrt(dx*dx+dy*dy);
-          const strength=Math.max(0,1-distance/radius);
-          const angle=Math.atan2(dy,dx);
-          glyph.style.setProperty("--magnet-x",(Math.cos(angle)*strength*24).toFixed(2)+"px");
-          glyph.style.setProperty("--magnet-y",(Math.sin(angle)*strength*20).toFixed(2)+"px");
-          if(!glyph.classList.contains("is-hovered"))
-            glyph.style.setProperty("--hover-scale",(1+strength*.16).toFixed(3));
+      function resetHover(state) {
+        state.glyph.textContent = state.current;
+        state.glyph.style.fontFamily = state.font;
+        state.glyph.style.fontStyle = state.style;
+        fit(state);
+        place(state);
+      }
+
+      try {
+        word.querySelectorAll(".letter-slot").forEach(node => node.remove());
+        forms.forEach((choices, index) => {
+          const slot = document.createElement("span");
+          slot.className = "letter-slot";
+          const glyph = document.createElement("span");
+          glyph.className = "glyph";
+          glyph.setAttribute("aria-hidden", "true");
+          slot.appendChild(glyph);
+          word.appendChild(slot);
+
+          const state = { slot, glyph, forms: choices, index, hovered: false, timer: null };
+          states.push(state);
+          setAppearance(state);
+
+          glyph.addEventListener("pointerenter", event => {
+            if (event.pointerType === "touch") return;
+            state.hovered = true;
+            glyph.classList.add("is-hovered");
+            showHoverForm(state);
+            place(state);
+          });
+          glyph.addEventListener("pointerleave", () => {
+            state.hovered = false;
+            glyph.classList.remove("is-hovered");
+            resetHover(state);
+          });
         });
-      });
 
-      word.addEventListener("pointerleave",() => {
-        states.forEach(({glyph}) => {
-          glyph.style.setProperty("--magnet-x","0px");
-          glyph.style.setProperty("--magnet-y","0px");
-          if(!glyph.classList.contains("is-hovered")) glyph.style.setProperty("--hover-scale","1");
+        document.documentElement.classList.add("js-ready");
+        states.forEach(schedule);
+
+        word.addEventListener("click", () => {
+          states.forEach((state, index) => {
+            window.setTimeout(() => change(state), index * 45);
+          });
         });
-      });
 
-      window.addEventListener("resize",() => states.forEach(state=>fitGlyph(state,between(-3,3),between(-2,2))));
-      states.forEach((state,index)=>changeGlyph(state,index*90));
+        word.addEventListener("pointermove", event => {
+          if (event.pointerType !== "mouse") return;
+          const radius = 210;
+          states.forEach(state => {
+            const rect = state.glyph.getBoundingClientRect();
+            const dx = rect.left + rect.width / 2 - event.clientX;
+            const dy = rect.top + rect.height / 2 - event.clientY;
+            const distance = Math.hypot(dx, dy);
+            const strength = Math.max(0, 1 - distance / radius);
+            const direction = distance ? 1 / distance : 0;
+            place(
+              state,
+              dx * direction * strength * 28,
+              dy * direction * strength * 22,
+              strength
+            );
+          });
+        });
+
+        word.addEventListener("pointerleave", () => {
+          states.forEach(state => place(state));
+        });
+
+        window.addEventListener("resize", () => {
+          states.forEach(state => {
+            state.size = baseSize() * 0.92;
+            state.glyph.style.fontSize = state.size.toFixed(1) + "px";
+            fit(state);
+            place(state);
+          });
+        });
+      } catch (error) {
+        document.documentElement.classList.remove("js-ready");
+        states.forEach(state => state.slot.remove());
+      }
     })();
   </script>
   <script src="assets/site.js"></script>
