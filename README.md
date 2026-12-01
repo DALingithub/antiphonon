@@ -12,10 +12,9 @@ Official website for Antiphōnon, the artist duo formed by Ailin Dong and Kathy 
 - `works.html` — image-led project index
 - `fragments-of-autonomy.html` — project page
 - `the-grand-parade.html` — project information
-- `grand-parade/index.html` — integrated interactive audio patch
 - `info.html` — duo information and contact
 
-The language preference is shared across pages. The Grand Parade patch runs locally on this site and can use the public CALM receiver API for live readings or its built-in simulation mode.
+The language preference is shared across pages. The interactive Grand Parade patch is temporarily removed from this website for troubleshooting; its original standalone application and receiver remain separate.
 
 ## Updating
 
