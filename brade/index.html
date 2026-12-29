@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="BrAde is a wearable sound sculpture that turns air pollution readings into live music as cyclists ride through Toronto.">
+  <meta name="description" content="Commissioned through Clean Air Living Map (CALM), BrAde turns air pollution readings into live music on a group ride along Toronto’s waterfront.">
   <title>BrAde — Antiphōnon</title>
   <link rel="canonical" href="https://antiphonon.com/brade/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css?v=20261228-brade">
+  <link rel="stylesheet" href="/assets/site.css?v=20261228-calm2">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Antiphōnon">
   <meta property="og:title" content="BrAde — Bike Relay: Artivism Data Expedition">
-  <meta property="og:description" content="BrAde is a wearable sound sculpture that turns air pollution readings into live music as cyclists ride through Toronto.">
+  <meta property="og:description" content="Commissioned through Clean Air Living Map (CALM), BrAde turns air pollution readings into live music on a group ride along Toronto’s waterfront.">
   <meta property="og:url" content="https://antiphonon.com/brade/">
   <meta property="og:image" content="https://antiphonon.com/assets/brade/ride.jpg">
   <meta property="og:image:width" content="2000">
@@ -46,36 +46,104 @@
     <img src="/assets/brade/ride.jpg" srcset="/assets/brade/ride-small.webp 960w, /assets/brade/ride.jpg 2000w" sizes="(max-width: 1466px) 90vw, 1320px" width="2000" height="1331" fetchpriority="high" alt="A cyclist wearing BrAde leads a group along a Toronto waterfront trail.">
     <figcaption><span>Toronto waterfront</span><span>Photography by Kaijie Liu</span></figcaption>
   </figure>
-  <section class="ride-text">
-    <h2>What does polluted air sound like?</h2>
+  <section class="ride-text brade-intro">
     <div>
-      <p>BrAde is a wearable sound sculpture for cyclists. As a rider moves through Toronto, a portable sensor measures air pollution. The readings become live music that people on the street can hear as the bicycle passes.</p>
-      <p>Each rider’s sensor gives one voice to the music. When cyclists ride together, the voices overlap. As they spread out, a listener on the sidewalk hears them pass one by one.</p>
+      <h2>What does polluted air sound like?</h2>
+      <p class="brade-lead">BrAde is a wearable inflatable sculpture and a live performance. As cyclists move through Toronto, sensors measure the air along their route. We turn those readings into music that riders and passers-by hear together.</p>
+    </div>
+    <div>
+      <h2>Clean Air Living Map (CALM)</h2>
+      <p>Clean Air Living Map is a research project led by York University and OCAD University. It brings engineers, artists, designers and residents together to study how air pollution changes from one street to the next.</p>
+      <p>CALM is developing portable sensors to detect black carbon, a component of soot found in vehicle exhaust. People carry the sensors on everyday journeys. Each reading has a time and a place. Together, these points form a map that communities can use to compare routes and see how conditions change over time.</p>
+      <p>CALM commissioned Antiphōnon to explore how people could hear those differences while travelling. Working with Professor Mark-David Hosale’s team at York, we built BrAde around the same portable sensors. Each bicycle carries a speaker, so the sound travels with the person taking the measurements.</p>
     </div>
   </section>
+  <div class="brade-partners">
+    <a href="https://cleanairlivingmap.ca/" target="_blank" rel="noopener noreferrer">
+      <img src="/assets/brade/calm.svg" width="139" height="55" alt="CALM">
+      <span>Clean Air Living Map</span>
+    </a>
+    <a href="https://www.yorku.ca/" target="_blank" rel="noopener noreferrer">
+      <span>York University</span>
+      <small>Electronics Additive Manufacturing Lab<br>nD::StudioLab</small>
+    </a>
+    <a href="https://www.ocadu.ca/" target="_blank" rel="noopener noreferrer">
+      <img src="/assets/brade/ocadu.png" width="384" height="320" alt="OCAD U">
+      <span>OCAD University</span>
+      <small>DESIGNwith</small>
+    </a>
+  </div>
+  <figure class="brade-video">
+    <div class="film-frame">
+      <a class="film-cover" href="https://vimeo.com/1257916985" target="_blank" rel="noopener">
+        <img src="/assets/brade/bridge.webp" width="1800" height="1013" loading="lazy" alt="">
+        <span>Play film</span>
+      </a>
+      <template id="brade-player">
+        <iframe src="https://player.vimeo.com/video/1257916985?autoplay=1&amp;dnt=1" title="BrAde — Bike Relay: Artivism Data Expedition" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </template>
+    </div>
+    <figcaption><span>BrAde, Toronto, 2026</span><a href="https://vimeo.com/1257916985" target="_blank" rel="noopener">Watch on Vimeo</a></figcaption>
+  </figure>
+  <section class="ride-text">
+    <h2>Wind and breath</h2>
+    <div>
+      <p>As the bicycle picks up speed, air enters the flared openings and inflates a soft horn on the rider’s back. Translucent medical tubes trace a path from the helmet and the handlebars to the body.</p>
+      <p>The drawing shows two sampling paths. One starts at the rider’s mouth and collects exhaled breath. The other takes in street air at the handlebars. Here, the distance between two sampling points on the map is just an arm’s length.</p>
+    </div>
+  </section>
+  <figure class="brade-figure">
+    <a href="/assets/brade/sensing.webp" target="_blank" rel="noopener">
+      <img src="/assets/brade/sensing.webp" width="1800" height="1013" loading="lazy" alt="Design drawing showing the inflatable horn, two sampling paths and the link between sensors, phone and speakers.">
+    </a>
+    <figcaption><span>Instrument design. CALM 01 samples breath and CALM 02 samples street air.</span><a href="/assets/brade/sensing.webp" target="_blank" rel="noopener">Enlarge</a></figcaption>
+  </figure>
   <figure class="ride-details">
     <img src="/assets/brade/helmet.webp" alt="Translucent tubes loop over the rider’s helmet and down their back." width="1050" height="1578" loading="lazy">
     <img src="/assets/brade/sensor.webp" alt="A sensor in a clear pouch and two flared tubes mounted on the handlebars." width="1050" height="1578" loading="lazy">
     <figcaption>Helmet, tubing and portable CALM sensor</figcaption>
   </figure>
   <section class="ride-text">
-    <h2>The relay</h2>
+    <h2>A moving ensemble</h2>
     <div>
-      <p>Coils of translucent medical tubing wrap around a helmet and a soft pack. The tubes shift in the wind as the cyclist pedals. In the relay, the instrument passes from one rider to the next, each listening to a different stretch of the city.</p>
-      <p>On 12 December 2026, riders set out from East Bayfront in Toronto and followed the waterfront towards the Leslie Street Spit.</p>
+      <p>In BrAde, each stream of sensor readings controls a separate musical part. Our software translates changes in the readings into shifts in rhythm and tone. In the drawing below, follow any line from left to right to see one part take shape. Read down the page to see which voices sound together.</p>
+      <p>When the riders draw close, their voices overlap. When they spread out, someone standing beside the trail hears the parts pass one by one.</p>
     </div>
+  </section>
+  <figure class="brade-figure">
+    <a href="/assets/brade/voices.webp" target="_blank" rel="noopener">
+      <img src="/assets/brade/voices.webp" width="1800" height="1013" loading="lazy" alt="Five instrument shapes, each paired with a changing sensor trace and a line of musical events.">
+    </a>
+    <figcaption><span>Sonification study. Each row follows one data stream into the ensemble.</span><a href="/assets/brade/voices.webp" target="_blank" rel="noopener">Enlarge</a></figcaption>
+  </figure>
+  <section class="brade-test ride-text">
+    <div>
+      <h2>10.6 km along the Waterfront Trail</h2>
+      <p>On 12 December 2026, we tested BrAde outdoors for the first time with Saddle Sisters of High Park, a Toronto cycling group. We set out from East Bayfront and rode towards the Leslie Street Spit.</p>
+      <p>We designed the ride as a relay. The instrument passes from one cyclist to the next, so each person contributes a stretch of the route to the piece.</p>
+    </div>
+    <figure>
+      <a href="/assets/brade/poster.webp" target="_blank" rel="noopener">
+        <img src="/assets/brade/poster.webp" loading="lazy" width="1200" height="1600" alt="BrAde ride poster showing the 10.6 km route and East Bayfront meeting point.">
+      </a>
+    </figure>
   </section>
   <figure class="ride-route">
     <img src="/assets/brade/waterfront.webp" alt="Seen from above, cyclists and their long shadows cross a waterfront path." width="1800" height="1011" loading="lazy">
   </figure>
   <dl class="ride-credits">
-    <div><dt>Artists</dt><dd><a href="https://www.kathyhzhou.com/" target="_blank" rel="noopener noreferrer">Kathy H. Zhou ↗︎</a> <a href="https://ailindong.com/" target="_blank" rel="noopener noreferrer">Ailin Dong ↗︎</a></dd></div>
-    <div><dt>Commissioned by</dt><dd><a href="https://cleanairlivingmap.ca/" target="_blank" rel="noopener noreferrer">Clean Air Living Map (CALM) ↗︎</a><span>York University &amp; OCAD University</span></dd></div>
+    <div><dt>Artists</dt><dd><a href="https://www.kathyhzhou.com/" target="_blank" rel="noopener noreferrer">Kathy H. Zhou</a> <a href="https://ailindong.com/" target="_blank" rel="noopener noreferrer">Ailin Dong</a></dd></div>
+    <div><dt>Commissioned by</dt><dd><a href="https://cleanairlivingmap.ca/" target="_blank" rel="noopener noreferrer">Clean Air Living Map (CALM)</a></dd></div>
+    <div><dt>Organized by</dt><dd>Artivition Projects</dd></div>
+    <div><dt>Community partner</dt><dd>Saddle Sisters of High Park</dd></div>
+    <div><dt>Materials</dt><dd>PE-laminated nonwoven fabric, 3D-printed parts, tubing, bicycle, sensors, speakers and software</dd></div>
+    <div><dt>Dimensions</dt><dd>Approximately 228 × 72 × 174 cm per unit, variable</dd></div>
     <div><dt>Photography</dt><dd>Kaijie Liu</dd></div>
   </dl>
   <div class="project-next"><a href="/works.html">← Projects</a><a href="/fragments-of-autonomy.html">Fragments of Autonomy →</a></div>
 </main>
 <footer class="site-footer"><span>Toronto</span><span>© <span id="year">2026</span> Antiphōnon</span></footer>
-<script src="/assets/site.js?v=20261228-brade"></script>
+<script src="/assets/site.js?v=20261228-calm2"></script>
+<script src="/assets/brade/film.js"></script>
 </body>
 </html>
