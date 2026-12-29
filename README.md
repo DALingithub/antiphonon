@@ -10,7 +10,7 @@ Official website for Antiphōnon, the artist duo formed by Ailin Dong and Kathy 
 
 - `index.html` — generative bilingual homepage
 - `works.html` — image-led project index
-- `fragments-of-autonomy.html` — project page
+- `antiphonon/index.html` and `fragments-of-autonomy.html` — links to Kathy’s Antiphōnon installation page
 - `the-grand-parade.html` — redirect to BrAde
 - `brade/index.html` — BrAde project page, photography by Kaijie Liu
 - `contact.html` — contact and artist websites

@@ -16,7 +16,6 @@
     "What does polluted air sound like?": "被污染的空气听起来是什么样的？",
     "Helmet, tubing and portable CALM sensor": "头盔、软管与 CALM 便携式传感器",
     "← Projects": "← 项目",
-    "Fragments of Autonomy →": "自主性的碎片 →",
     "BrAde on the Toronto waterfront": "多伦多湖滨的 BrAde 骑行现场",
     "Toronto, 12 December 2026": "多伦多，2026 年 12 月 12 日",
     "A cyclist wearing BrAde leads a group along a Toronto waterfront trail.": "穿戴 BrAde 的骑行者带领队伍沿多伦多湖滨小径前行。",
@@ -27,12 +26,10 @@
     "Projects — Antiphōnon": "项目 — Antiphōnon",
     "About — Antiphōnon": "关于 — Antiphōnon",
     "Contact — Antiphōnon": "联系 — Antiphōnon",
-    "Fragments of Autonomy — Antiphōnon": "自主性的碎片 — Antiphōnon",
     "Made for": "这件装置为",
     ", the installation stages three tensions of shared public life: Safety and Freedom, Now and Future, Culture and Utility.": "而作，呈现了公共生活中的三组张力，分别是安全与自由、当下与未来、文化与效用。",
     "Skip to content": "跳转到正文",
     "Video installation": "录像装置",
-    "Fragments of Autonomy: The Dystopian Altarpiece": "自主性的碎片：反乌托邦祭坛画",
     "Six-channel video installation": "六频道影像装置",
     "Year": "年份",
     "Format": "形式",
@@ -74,7 +71,19 @@
     "Clean Air Living Map is a research project led by York University and OCAD University. It brings engineers, artists, designers and residents together to study how air pollution changes from one street to the next.": "Clean Air Living Map（CALM）是约克大学与安大略艺术设计大学共同开展的研究创作项目。工程师、艺术家、设计师与居民一起调查，从一条街走到下一条街，空气污染会发生怎样的变化。",
     "CALM is developing portable sensors to detect black carbon, a component of soot found in vehicle exhaust. People carry the sensors on everyday journeys. Each reading has a time and a place. Together, these points form a map that communities can use to compare routes and see how conditions change over time.": "CALM 团队正在研发便携式传感器，用来检测黑碳。机动车尾气中的烟尘就含有黑碳。居民在日常出行中携带传感器，每次测量都记录时间和地点。这些数据点汇成一张持续更新的地图，帮助社区比较不同路线的空气状况，了解同一地点的污染如何随时间变化。",
     "In BrAde, each stream of sensor readings controls a separate musical part. Our software translates changes in the readings into shifts in rhythm and tone. In the drawing below, follow any line from left to right to see one part take shape. Read down the page to see which voices sound together.": "在 BrAde 中，每组传感器读数控制一个独立声部。我们编写的程序把读数的变化转化为节奏和音色的变化。沿着下图任意一行从左往右看，可以看到一个声部如何形成。再纵向看，就能找到哪些声部在同一时刻响起。",
-    "The drawing shows two sampling paths. One starts at the rider’s mouth and collects exhaled breath. The other takes in street air at the handlebars. Here, the distance between two sampling points on the map is just an arm’s length.": "图中画出了两条采样路径。一条从骑行者嘴边采集呼出的气体，另一条从车把处采集街道上的空气。在这里，地图上的两个采样点只隔着一条手臂的距离。"
+    "The drawing shows two sampling paths. One starts at the rider’s mouth and collects exhaled breath. The other takes in street air at the handlebars. Here, the distance between two sampling points on the map is just an arm’s length.": "图中画出了两条采样路径。一条从骑行者嘴边采集呼出的气体，另一条从车把处采集街道上的空气。在这里，地图上的两个采样点只隔着一条手臂的距离。",
+    "Preview Instagram profile": "预览 Instagram 主页",
+    "Ailin Dong is a multidisciplinary artist working at the intersection of textile, technology, and identity. Her work integrates fabric, robotics, AI, and digital fabrication to explore fabric as a site of negotiation between tradition, control, and adaptation. She has exhibited internationally, including in Shanghai, New York, London, and Toronto. In Antiphōnon she leads fabrication, sensor integration, and deployment.": "Ailin Dong 是跨学科艺术家，关注纺织、技术与身份的交汇。她将织物、机器人、人工智能与数字制造结合，探索传统、控制与适应之间的关系。作品曾在上海、纽约、伦敦和多伦多展出。她在 Antiphōnon 负责制作、传感器集成与现场部署。",
+    "Kathy H. Zhou, a 2017 OCAD graduate, was awarded the OCAD & Akin Collective Career Launcher Prize. She is currently completing her PhD at the University of Toronto, where her research focuses on Knowledge Media Arts. Her art practice draws on immigrant experiences across painting, printmaking, soft sculpture, and game design. In Antiphōnon she leads concept research, public programming, and documentation.": "Kathy H. Zhou 于 2017 年毕业于安大略艺术设计大学，获 OCAD 与 Akin Collective 的 Career Launcher 奖。目前她在多伦多大学攻读博士，研究知识媒体艺术。她从移民经历出发，创作涉及绘画、版画、软雕塑和游戏设计。她在 Antiphōnon 负责概念研究、公共活动与项目记录。",
+    "Selected exhibitions": "部分展览",
+    "Education": "教育经历",
+    "Awards": "奖项与资助",
+    "Residencies, workshops, fairs, collections": "驻留、工作坊、艺博会与馆藏",
+    "Antiphōnon is an artist duo formed by Ailin Dong and Kathy H. Zhou.": "Antiphōnon 是由 Ailin Dong 和 Kathy H. Zhou 组成的艺术家双人组合。",
+    "Antiphōnon means “one voice answering another.” The name comes from choirs singing back and forth across a church nave. The duo formed in Toronto while co-curating Knowledge Media Arts: A Dystopian Game for Change (2026).": "Antiphōnon 意为“一个声音回应另一个声音”，名字源自教堂中分列两侧、交替应唱的唱诗班。两人于 2026 年在多伦多共同策划展览《Knowledge Media Arts: A Dystopian Game for Change》时组成了这个组合。",
+    "In their installations, textiles, robotics and digital fabrication meet painting, printmaking, soft sculpture and game design. The artists bring theory, institutional documents and young people’s accounts of their experiences into dialogue. In their first video installation, safety answers freedom, the present answers the future, and utility answers culture.": "她们在装置中结合纺织、机器人、数字制造、绘画、版画、软雕塑和游戏设计，让理论、机构文件和年轻人的亲身讲述相互回应。在她们的第一件录像装置中，安全回应自由，当下回应未来，实用回应文化。",
+    "Both artists are founding members of Artivition Projects, a Canadian not-for-profit for artivism and social innovation.": "两人都是加拿大非营利组织 Artivition Projects 的创始成员，致力于艺术行动与社会创新。",
+    "Curriculum vitae": "艺术履历"
   };
   const root = document.documentElement;
   const toggle = document.querySelector('[data-language-toggle]');
