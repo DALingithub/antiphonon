@@ -11,10 +11,12 @@ Official website for Antiphōnon, the artist duo formed by Ailin Dong and Kathy 
 - `index.html` — generative bilingual homepage
 - `works.html` — image-led project index
 - `fragments-of-autonomy.html` — project page
-- `the-grand-parade.html` — project information
+- `the-grand-parade.html` — redirect to BrAde
+- `brade/index.html` — BrAde project page, photography by Kaijie Liu
+- `contact.html` — contact and artist websites
 - `info.html` — duo information and contact
 
-The language preference is shared across pages. The interactive Grand Parade patch is temporarily removed from this website for troubleshooting; its original standalone application and receiver remain separate.
+The language preference is shared across pages. The interactive Grand Parade patch is kept separate from this website, along with its receiver.
 
 ## Updating
 

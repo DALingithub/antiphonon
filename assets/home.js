@@ -5,15 +5,15 @@
   const stage = document.querySelector(".stage");
   if (!word || !stage) return;
 
-  // The homepage has its own tiny language switch. It deliberately does not
-  // load the shared site.js MutationObserver used by the interactive patch pages.
+  // The homepage has its own tiny language switch. It does not
+  // load the shared script for project pages.
   const languageButton = document.querySelector("[data-language-toggle]");
   const homeLinks = Array.from(document.querySelectorAll(".home-nav a"));
   let language = "en";
   try {
     language = localStorage.getItem("antiphonon-language") === "zh" ? "zh" : "en";
   } catch (_) {}
-  const homeLabels = { Works: "作品", Info: "介绍" };
+  const homeLabels = { Projects: "项目", About: "关于", Contact: "联系" };
   function applyHomeLanguage() {
     document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
     homeLinks.forEach(link => {

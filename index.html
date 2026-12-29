@@ -19,6 +19,8 @@
       font:400 14px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;
     }
     .home-nav a, .home-nav button { position:relative; z-index:1001; pointer-events:auto; }
+    .home-nav { align-items:center; }
+    .home-nav button { appearance:none; border:0; padding:0; font:inherit; background:transparent; cursor:pointer; color:inherit; }
     .home-nav a { color:var(--ink); text-decoration:none; }
     .home-nav a:hover,.home-nav a:focus-visible { text-decoration:underline; text-underline-offset:4px; }
     .stage { width:100vw; width:100dvw; height:100vh; height:100dvh; overflow:hidden; }
@@ -55,11 +57,13 @@
   </style>
 </head>
 <body>
-  <nav class="home-nav" aria-label="Main navigation"><a href="works.html">Works</a><a href="info.html">Info</a><button class="lang-toggle" type="button" data-language-toggle>中文</button></nav>
+  <nav class="home-nav" aria-label="Main navigation"><a href="/works.html">Projects</a>
+    <a href="/info.html">About</a>
+    <a href="/contact.html">Contact</a><button class="lang-toggle" type="button" data-language-toggle>中文</button></nav>
   <main class="stage">
     <button class="word" id="word" type="button" aria-label="Antiphōnon. Click or tap to change the lettering."><span class="fallback-word" aria-hidden="true">Antiphōnon</span></button>
   </main>
 
-  <script src="assets/home.js?v=20261201-3"></script>
+  <script src="assets/home.js?v=20261228-brade"></script>
 </body>
 </html>
